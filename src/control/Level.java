@@ -2,12 +2,11 @@ package control;
 
 public enum Level {
 	EASY(3,0.1), HARD(5,0.2), INSANE(10,0.3);
-	// TODO fill your code
+
 	private int numberOfZombies;
 	
 	private double zombieFrequency;
 
-	// TODO fill your code
 
 	private Level(int numberOfZombies, double zombieFrequency) {
 		this.numberOfZombies = numberOfZombies;
@@ -49,11 +48,11 @@ public enum Level {
 	}
 
 	public int getNumberOfZombies() {
-		// TODO Auto-generated method stub
+
 		return this.numberOfZombies;
 	}
 	public double getZombieFrequency() {
-		// TODO Auto-generated method stub
+
 		return this.zombieFrequency;
 	}
 	

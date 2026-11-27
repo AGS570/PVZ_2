@@ -7,14 +7,14 @@ import logic.gameobjects.GameObject;
 import logic.gameobjects.plants.PeaShooter;
 import view.Messages;
 
-public class Zombie extends GameObject{
+public abstract class Zombie extends GameObject{
 
 	protected int fr;
 	
 	
 	public Zombie(GameWorld game, Position p) {
 		super(game, p);
-		// TODO Auto-generated constructor stub
+		
 		this.fr = 2;
 		this.damage =1;
 		this.health = 5;
@@ -27,8 +27,7 @@ public class Zombie extends GameObject{
 	
 	
 	public Zombie() {
-		// TODO Auto-generated constructor stub
-		// TODO Auto-generated constructor stub
+		
 		this.fr = 2;
 		this.damage =1;
 		this.health = 5;
@@ -44,7 +43,7 @@ public class Zombie extends GameObject{
 
 	@Override
 	public void update() {
-		// TODO Auto-generated method stub
+		
 		this.checkHealth();
 		this.win();
 		if(this.isAlive ) {
@@ -73,13 +72,13 @@ public class Zombie extends GameObject{
 	
 	@Override
 	public void onEnter() {
-		// TODO Auto-generated method stub
+		
 		
 	}
 	
 	@Override
 	public void onExit() {
-		// TODO Auto-generated method stub
+		
 		
 	}
 	
@@ -111,21 +110,21 @@ public class Zombie extends GameObject{
 
 	@Override
 	public boolean isInExplosionRange(GameItem other) {
-		// TODO Auto-generated method stub
+		
 		return false;
 	}
 
 
 	@Override
 	public boolean receiveAttack(GameObject obj, int damage) {
-		// TODO Auto-generated method stub
+		
 		return false;
 	}
 
 
 	@Override
 	public boolean receiveAttack(Zombie obj, int dmg) {
-		// TODO Auto-generated method stub
+		
 		return false;
 	}
 

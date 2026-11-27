@@ -7,13 +7,13 @@ import logic.gameobjects.GameObject;
 import logic.gameobjects.zombies.Zombie;
 import view.Messages;
 
-public class Plant extends GameObject{
+public abstract class Plant extends GameObject{
 	
 	protected int cost;
 	private int coolDown = 3;
 	public Plant(GameWorld game, Position p) {
 		super(game, p);
-		// TODO Auto-generated constructor stub
+		
 		cost =0;
 		this.damage =0;
 	}
@@ -21,35 +21,11 @@ public class Plant extends GameObject{
 	
 	public Plant() {
 		super();
-		// TODO Auto-generated constructor stub
-	}
-	
-
-	@Override
-	public void onEnter() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void onExit() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public void update() {
-		// TODO Auto-generated method stub
 		
 	}
 	
 
-	@Override
-	public boolean attack(GameItem other) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
+	
 	
 
 
@@ -71,7 +47,7 @@ public boolean isInValidPosition() {
 
 
 public boolean isInPosition(GameObject go) {
-	// TODO Auto-generated method stub
+	
 	return go.isInPosition(position);
 }
 
@@ -83,14 +59,14 @@ public String getDescription() {
 
 @Override
 public boolean isInExplosionRange(GameItem other) {
-	// TODO Auto-generated method stub
+	
 	return false;
 }
 
 
 @Override
 public boolean receiveAttack(GameObject obj, int damage) {
-	// TODO Auto-generated method stub
+	
 	return false;
 }
 
@@ -109,7 +85,7 @@ public boolean receiveAttack(Zombie obj, int damage) {
 
 @Override
 public boolean receiveAttack(PeaShooter obj, int damage) {
-	// TODO Auto-generated method stub
+	
 	return false;
 }
 

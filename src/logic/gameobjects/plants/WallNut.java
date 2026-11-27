@@ -33,4 +33,16 @@ public class WallNut extends Plant{
 
 	    }
 
+		@Override
+		public void onEnter() {
+			
+			
+		}
+
+		@Override
+		public void onExit() {
+			
+			
+		}
+
 }

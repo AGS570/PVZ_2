@@ -53,5 +53,17 @@ public class PeaShooter extends Plant{
 	        return false;
 	    }
 
+		@Override
+		public void onEnter() {
+			// TODO Auto-generated method stub
+			
+		}
+
+		@Override
+		public void onExit() {
+			// TODO Auto-generated method stub
+			
+		}
+
 }
 

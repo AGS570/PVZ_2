@@ -10,7 +10,7 @@ public class ExplosiveZombie extends Zombie{
 	private int exDamage;
 	public ExplosiveZombie(GameWorld game, Position p) {
 		super(game, p);
-		// TODO Auto-generated constructor stub
+
 		this.name = Messages.EXPLOSIVE_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
 		this.icon = Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
@@ -20,7 +20,7 @@ public class ExplosiveZombie extends Zombie{
 	}
 
 	public ExplosiveZombie() {
-		// TODO Auto-generated constructor stub
+
 		super();
 		this.name = Messages.EXPLOSIVE_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;

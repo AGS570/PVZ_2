@@ -77,7 +77,7 @@ public class ZombieManager {
 				&& isPositionEmpty(game.NUM_COLS, row);
 
 		if(canAdd) {
-			// TODO fill your code
+		
 			this.remainingZombies--;
 			Position p = new Position( row,game.NUM_COLS-1);
 			this.game.addZombie(this.spawnRandomTypeZombie(p));
@@ -92,11 +92,11 @@ public class ZombieManager {
 
 
 	private GameObject spawnRandomTypeZombie(Position p) {
-		// TODO Auto-generated method stub
+	
 		int r = rand.nextInt(100);
 		
 		if( 0 <= r && r<= 54) {
-			return(new Zombie(this.game,p));
+			return(new CommonZombie(this.game,p));
 		}else if ( 55 <= r && r < 70){
 			return(new BucketHeadZombie(this.game,p));
 		}else if ( 70<= r && r < 85){
@@ -108,19 +108,19 @@ public class ZombieManager {
 	}
 
 	private boolean isPositionEmpty(int numCols, int row) {
-		// TODO Auto-generated method stub
+
 		Position np = new Position(row, numCols-1);
 		return game.isEmpty(np);
 	}
 
 	// por hacer------------------------------------
 	public int getRemainingZombies() {
-		// TODO Auto-generated method stub
+		
 		return this.remainingZombies;
 	}
 
 	
-	// TODO fill your code
+	
 	public boolean zombiesRemain() {
 		return (this.remainingZombies > 0);
 	}
@@ -128,12 +128,12 @@ public class ZombieManager {
 
 
 	public void finishGame(boolean b, GameModel game) {
-		// TODO Auto-generated method stub
+		
 		game.finishGame(b);
 	}
 
 	public void update() {
-		// TODO Auto-generated method stub
+
 		if(this.allZombiesDead())game.pWins();
 		this.addZombie();
 		
@@ -147,7 +147,7 @@ public class ZombieManager {
 	}
 
 	public String list() {
-		// TODO Auto-generated method stub
+
 		return null;
 	}
 }

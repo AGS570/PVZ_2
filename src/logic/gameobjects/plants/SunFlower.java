@@ -13,7 +13,7 @@ public class SunFlower extends Plant{
 	
 	public SunFlower(GameWorld game, Position p) {
 		super(game, p);
-		// TODO Auto-generated constructor stub
+		
 		this.coolDown = 3;
 		this.health = 1;
 		this.name = Messages.SUNFLOWER_NAME;
@@ -24,7 +24,7 @@ public class SunFlower extends Plant{
 	}
 	
 	public SunFlower() {
-		// TODO Auto-generated constructor stub
+		
 	    this.coolDown = 3;
 	    this.health = 1;
 	    this.name = Messages.SUNFLOWER_NAME;
@@ -46,8 +46,19 @@ public class SunFlower extends Plant{
 	}
 
 	private void getSun() {
-		// TODO Auto-generated method stub
+		
 		this.game.addSun();
+	}
+
+	@Override
+	public void onEnter() {
+		
+		
+	}
+
+	@Override
+	public void onExit() {
+		
 	}
 	
 	

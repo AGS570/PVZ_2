@@ -1,5 +1,7 @@
 package logic;
 
+import java.util.ArrayList;
+
 public class Position {
 
 	private int row;
@@ -27,10 +29,9 @@ public class Position {
     	return false;
     }
 
-	
 
 	public boolean inBoard() {
-		// TODO Auto-generated method stub
+
 		return this.row >= 0 && this.row < GameWorld.NUM_ROWS && this.col >= 0 && this.col < GameWorld.NUM_COLS;
 	}
 	
@@ -65,52 +66,21 @@ public class Position {
 		return this.inBoard() ;
 	}
 
-	public Position targetPosition(int r, int c) {
-		Position pos = new Position(this.row + r,this.col + c);
-		return pos;
+	public ArrayList<Position> targetPosition() {
+		
+		ArrayList<Position> lp= new ArrayList<Position>();
+		
+		for (int i = -1; i <= 1; i++) {
+	        for (int j = -1; j <= 1; j++) {
+
+	            if (i != 0 || j != 0) {
+	               lp.add(new Position(this.row+i,this.col+j));
+	            }
+	        }
+	    }
+		return lp;
 	}
 	/// -----------------------------------------------------
-	
-	/*public boolean getleftPosition(Position np) {
-		// TODO Auto-generated method stub
-		this
-		return null;
-	}
-
-	public boolean getAboveLeftPosition(Position np) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public boolean getAbovePosition(Position np) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public boolean getAboveRightPosition(Position np) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public boolean getBelowLeftPosition(Position np) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public boolean getRightPosition(Position np) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	public boolean getBelowPosition(Position np) {
-		// TODO Auto-generated method stub
-		return null;
-	}*/
-///--------------------------------------------------------------
-	/*public String positionToString() {
-		// TODO Auto-generated method stub
-		return this.row + " " + this.col;
-	}*/
 	
 	
 }

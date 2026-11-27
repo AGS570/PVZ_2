@@ -54,19 +54,19 @@ public class Sun extends GameObject{
 
 	@Override
 	public boolean receiveAttack(Zombie obj, int dmg) {
-		// TODO Auto-generated method stub
+	
 		return false;
 	}
 
 	@Override
 	public boolean receiveAttack(PeaShooter obj, int damage) {
-		// TODO Auto-generated method stub
+	
 		return false;
 	}
 
 	@Override
 	public void update() {
-		// TODO Auto-generated method stub
+
 		if(this.timer == 0) {
 			this.death();
 		}else timer--;
@@ -74,13 +74,13 @@ public class Sun extends GameObject{
 
 	@Override
 	public void onEnter() {
-		// TODO Auto-generated method stub
+		
 		
 	}
 
 	@Override
 	public void onExit() {
-		// TODO Auto-generated method stub
+		
 		
 	}
 	

@@ -8,7 +8,7 @@ public class SportyZombie extends Zombie{
 
 	public SportyZombie(GameWorld game, Position p) {
 		super(game, p);
-		// TODO Auto-generated constructor stub
+
 		this.health = 2;
 		this.fr = 1;
 		this.name = Messages.SPORTY_ZOMBIE_NAME;
@@ -18,7 +18,7 @@ public class SportyZombie extends Zombie{
 	}
 	
 	public SportyZombie() {
-		// TODO Auto-generated constructor stub
+
 		super();
 		this.health = 2;
 		this.fr = 1;
@@ -30,7 +30,7 @@ public class SportyZombie extends Zombie{
 
 	@Override
 	public void update() {
-		// TODO Auto-generated method stub
+
 		this.checkHealth();
 		this.win();
 		if(this.isAlive ) {

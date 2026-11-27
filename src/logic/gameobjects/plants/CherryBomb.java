@@ -52,7 +52,7 @@ public class CherryBomb extends Plant{
 	    }
 
 	    private void explode() {
-			// TODO Auto-generated method stub
+			
 	    	this.isAlive = false;
 	    	this.health = 0;
 	    	this.game.pushAction(new PlantExplosionAction(this.position,this.damage)); 
@@ -72,5 +72,17 @@ public class CherryBomb extends Plant{
 
 	        return false;
 	    }
+
+		@Override
+		public void onEnter() {
+			
+			
+		}
+
+		@Override
+		public void onExit() {
+			
+			
+		}
 
 }

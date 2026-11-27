@@ -1,5 +1,7 @@
 package action;
 
+import java.util.ArrayList;
+
 import logic.GameWorld;
 import logic.Position;
 import utils.Utilidades;
@@ -22,19 +24,13 @@ public class ExplosionAction implements GameAction{
 	}
 
 	protected void attackExplosionRange(GameWorld game, Position pos) {
-		Position nPos;
-	    for (int i = -1; i <= 1; i++) {
-	        for (int j = -1; j <= 1; j++) {
-
-	            if (i != 0 || j != 0) {
-	                 nPos = pos.targetPosition(i, j);
-
-	                if (nPos.isValid()) {
-	                    this.doDamage(game,nPos);
-	                }
-	            }
-	        }
-	    }
+		ArrayList<Position> lp= new ArrayList<Position>();
+		
+		lp = pos.targetPosition();
+		
+		for(int i =0; i  < lp.size();i++) {
+			this.doDamage(game, lp.get(i));
+		}
 	}
 	
 	protected void doDamage(GameWorld game, Position nPos) {

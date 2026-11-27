@@ -7,6 +7,7 @@ import java.util.List;
 import logic.GameWorld;
 import logic.Position;
 import logic.gameobjects.zombies.BucketHeadZombie;
+import logic.gameobjects.zombies.CommonZombie;
 import logic.gameobjects.zombies.ExplosiveZombie;
 import logic.gameobjects.zombies.SportyZombie;
 import logic.gameobjects.zombies.Zombie;
@@ -17,7 +18,7 @@ public class ZombieFactory {
 		      new BucketHeadZombie(),
 		      new ExplosiveZombie(),
 		      new SportyZombie(),
-		      new Zombie()
+		      new CommonZombie()
 		  );
 
 
@@ -44,7 +45,7 @@ public class ZombieFactory {
 			        	
 			        case "zombie":
 			        case "z":
-			        	return new Zombie(game, position);
+			        	return new CommonZombie(game, position);
 			    }
 
 			    return null;
