@@ -190,6 +190,12 @@ public class Messages {
 	public static final String NO_CATCHABLE_IN_POSITION = "No sun in (%d, %d)";
 
 
+	public static final String RECORD_FILE_NOT_FOUND = "Record file '%s' does not exist";
+	public static final String RECORD_FILE_NOT_READABLE = "Record file '%s' cannot be read";
+	public static final String RECORD_FILE_CORRUPTED = "Record file '%s' is corrupted: invalid line '%s'";
+	public static final String RECORD_FILE_NOT_WRITABLE = "Record file '%s' cannot be written";
+
+	public static final String ALREADY_CAUGHT_SUN = "A sun has been caught in this cycle";
 
 	/**
 	 * Formats a debug message.

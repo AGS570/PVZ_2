@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -19,13 +20,8 @@ public class HelpCommand extends Command {
 		return this.name.equals(s) || this.shortcut.equals(s);
 	}
 
-	@Override
-	public Command create(String[] commandWords) {
-		// TODO Auto-generated method stub
-		if(matchCommand(commandWords[0]))
-			return new HelpCommand();
-		else return null;
-	}
+
+	
 	
 	
 	@Override
@@ -46,5 +42,7 @@ public class HelpCommand extends Command {
 	public boolean isCycleCommand() {
 	    return false;
 	}
+
+	
 	
 	}

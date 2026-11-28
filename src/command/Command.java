@@ -3,10 +3,13 @@ package command;
 import java.util.Arrays;
 import java.util.List;
 
+import Exceptions.CommandExecuteException;
+import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
+import view.Messages;
 
-public abstract class Command{
+public abstract class Command {
 
 	protected static final List<Command> AVAILABLE_COMMANDS = Arrays.asList(
 	      new AddPlantCommand(),
@@ -29,20 +32,32 @@ public abstract class Command{
 	  //...
 
 	
-	  public static Command parse(String[] commandWords) {
-		  if (commandWords.length == 0) return null;
+	public static Command parse(String[] commandWords) throws CommandParseException {
+			
+		if (commandWords.length == 0) return null;
 		  for( Command command : AVAILABLE_COMMANDS)
 			  if (command.matchCommand(commandWords[0])) {
-				  return command.create(commandWords);
+				  try {
+					  return command.create(commandWords);
+				  }catch(CommandParseException cpe) {
+					  throw new CommandParseException("PARSE ERROR: "+ cpe.getMessage(),cpe);
+				  }
 			  }
-		return null;
+		throw new CommandParseException(Messages.UNKNOWN_COMMAND);
 	  }
 
 	  public abstract boolean matchCommand(String s);
 
-	  public abstract Command create(String[] commandWords);
+	  public Command create(String[] commandWords) throws CommandParseException{
+			// TODO Auto-generated method stub
+			if (commandWords.length != 0) {
+			    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+			  }
+			return this;
+			
+		}
 
-	  public abstract void execute(GameModel game, GameView view);
+	  public abstract void execute(GameModel game, GameView view) throws CommandExecuteException;
 
 	  public Object getDetails() {
 		// TODO Auto-generated method stub

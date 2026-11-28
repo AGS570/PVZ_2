@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -32,6 +33,7 @@ public class ResetCommand extends Command{
 		return this.name.equals(s) || this.shortcut.equals(s);
 	}
 
+	/*
 	@Override
 	public Command create(String[] commandWords) {
 		// TODO Auto-generated method stub
@@ -49,6 +51,22 @@ public class ResetCommand extends Command{
 		
 		return new ResetCommand(commandWords[1],seed);
 	}
+	*/
+	 public Command create(String[] commandWords) throws CommandParseException{
+			// TODO Auto-generated method stub
+			if (commandWords.length == 0) {
+			    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+			  }
+			
+			if(commandWords.length==1) {
+				return new ResetCommand();
+			}
+			
+			long seed = Long.parseLong(commandWords[2]);
+			
+			return new ResetCommand(commandWords[1],seed);
+			
+		}
 
 	@Override
 	public void execute(GameModel game, GameView view) {

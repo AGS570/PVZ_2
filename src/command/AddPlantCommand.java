@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -29,11 +30,12 @@ public class AddPlantCommand extends Command{
 	}
 
 	@Override
-	public Command create(String[] commandWords) {
+	public Command create(String[] commandWords) throws CommandParseException{
 		// TODO Auto-generated method stub
-		if(matchCommand(commandWords[0]))
-			return new AddPlantCommand(commandWords);
-		else return null;
+		if (commandWords.length == 0 && commandWords.length < 4) {
+		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		  }
+		return new AddPlantCommand(commandWords);
 	}
 
 	@Override

@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -31,11 +32,11 @@ public class AddZombieCommand extends Command{
 	}
 
 	@Override
-	public Command create(String[] commandWords) {
-		// TODO Auto-generated method stub
-		if(matchCommand(commandWords[0]))
-			return new AddZombieCommand(commandWords);
-		else return null;
+	public Command create(String[] commandWords) throws CommandParseException{
+		if (commandWords.length == 0 && commandWords.length < 4) {
+		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		  }
+		return new AddZombieCommand(commandWords);	
 	}
 
 	@Override
@@ -45,5 +46,4 @@ public class AddZombieCommand extends Command{
 		String r = game.addZombie(this.ZombieWords);
 		if(!r.equalsIgnoreCase("ok"))view.showError(r);
 	}
-
 }

@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -27,11 +28,11 @@ public class CatchCommand extends Command{
 	}
 
 	@Override
-	public Command create(String[] commandWords) {
-		// TODO Auto-generated method stub
-		if(matchCommand(commandWords[0]))
-			return new CatchCommand(commandWords);
-		else return null;
+	public Command create(String[] commandWords) throws CommandParseException{
+		if (commandWords.length == 0 && commandWords.length < 3) {
+		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		  }
+		return new CatchCommand(commandWords);	
 	}
 
 	@Override

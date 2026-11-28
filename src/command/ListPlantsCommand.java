@@ -17,13 +17,7 @@ public class ListPlantsCommand extends Command{
 		return this.name.equals(s) || this.shortcut.equals(s);
 	}
 
-	@Override
-	public Command create(String[] commandWords) {
-		// TODO Auto-generated method stub
-		if(matchCommand(commandWords[0]))
-			return new ListPlantsCommand();
-		else return null;
-	}
+	
 
 	@Override
 	public void execute(GameModel game, GameView view) {

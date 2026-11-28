@@ -19,13 +19,7 @@ public class UpdateCommand extends Command{
 		return this.name.equals(s) || this.shortcut.equals(s) || s.equals("");
 	}
 
-	@Override
-	public Command create(String[] commandWords) {
-		// TODO Auto-generated method stub
-		if(matchCommand(commandWords[0]))
-			return new UpdateCommand();
-		else return null;
-	}
+	
 
 	@Override
 	public void execute(GameModel game, GameView view) {
