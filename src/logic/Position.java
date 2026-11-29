@@ -13,7 +13,7 @@ public class Position {
 	}
 	
 	public String toString() {
-		return row + " " + col;
+		return "("+row + "," + col+")";
 	}
 
 	public int getRow() {

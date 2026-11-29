@@ -1,5 +1,7 @@
 package command;
 
+import Exceptions.AOException;
+import Exceptions.CommandExecuteException;
 import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
@@ -40,10 +42,14 @@ public class AddZombieCommand extends Command{
 	}
 
 	@Override
-	public void execute(GameModel game, GameView view) {
+	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 		// TODO Auto-generated method stub
-		
-		String r = game.addZombie(this.ZombieWords);
-		if(!r.equalsIgnoreCase("ok"))view.showError(r);
+		try {
+			
+			String r = game.addZombie(this.ZombieWords);
+			if(!r.equalsIgnoreCase("ok"))view.showError(r);
+		}catch(AOException aoe) {
+			throw new CommandExecuteException(aoe);
+		}
 	}
 }

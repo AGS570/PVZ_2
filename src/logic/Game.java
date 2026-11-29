@@ -120,7 +120,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			  Plant p= this.plantFactory.parse(commandWords, this);
 		  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.toString());
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
 			  }
 			  /*if(p != null) {
 				  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
@@ -150,7 +150,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			  Plant p = this.plantFactory.parse(plantWords, this);
 			  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.toString());
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
 			  }
 			  this.ObjectContainer.addObject(p);
 			  return "Ok";
@@ -178,7 +178,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			  Zombie p = this.zombieFactory.parse(zombieWords, this);
 			  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.toString());
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
 			  }
 			  
 			  this.ObjectContainer.addObject(p);
