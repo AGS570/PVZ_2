@@ -92,7 +92,6 @@ public class PlantFactory {
 	  }
 
 	  public String list() {
-		// TODO Auto-generated method stub
 		  
 		   StringBuilder result = new StringBuilder();
 
@@ -103,10 +102,7 @@ public class PlantFactory {
 			   
 			   result.append(Messages.LINE_SEPARATOR);
 		   }
-		   
-
-		   return result.toString();
-				   
+		   return result.toString();				   
 	  }
 	  
 }

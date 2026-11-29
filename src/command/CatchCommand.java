@@ -1,6 +1,8 @@
 package command;
 
+import Exceptions.CommandExecuteException;
 import Exceptions.CommandParseException;
+import Exceptions.NotCatchablePositionException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -36,14 +38,19 @@ public class CatchCommand extends Command{
 	}
 
 	@Override
-	public void execute(GameModel game, GameView view) {
-	    int col = Integer.parseInt(commandWords[1]);
-	    int row = Integer.parseInt(commandWords[2]);
+	public void execute(GameModel game, GameView view) throws CommandExecuteException{
+		try {
+			
+			int col = Integer.parseInt(commandWords[1]);
+			int row = Integer.parseInt(commandWords[2]);
 
-	    String result = game.catchSun(col, row);
-	    if (!result.equalsIgnoreCase("ok")) {
-	        view.showError(result);
-	    }
+			String result = game.catchSun(col, row);
+			if (!result.equalsIgnoreCase("ok")) {
+				view.showError(result);
+			}
+		}catch(NotCatchablePositionException ncipe) {
+			throw new CommandExecuteException(ncipe);
+		}
 	}
 	@Override
 	public boolean isCycleCommand() {

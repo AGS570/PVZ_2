@@ -6,6 +6,7 @@ import java.util.Random;
 
 import Exceptions.AOException;
 import Exceptions.InvalidPositionException;
+import Exceptions.NotCatchablePositionException;
 import Exceptions.NotEnoughSunCoinsException;
 import Exceptions.OPException;
 import action.GameAction;
@@ -48,7 +49,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  //----------------
 		
 	  public Game(long seed, control.Level level) {
-			// TODO Auto-generated constructor stub
 			sunCoins = this.INITIAL_COINS;
 			cycles = 0;
 			this.ObjectContainer = new GameObjectContainer();
@@ -79,7 +79,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 		}
 	  public void reset(String level, long seed) {
-		// TODO Auto-generated method stub
 		  
 		Level newLevel = Level.valueOfIgnoreCase(level);
 		
@@ -165,7 +164,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  //------------------------------------------
 	  @Override
 	  public void addZombie(GameObject zombie) {
-		  // TODO Auto-generated method stub
 		  this.ObjectContainer.addObject(zombie);
 	  }
 	  
@@ -196,13 +194,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	  @Override
 	  public void quit() {
-		// TODO Auto-generated method stub
 		this.playerQuits = true;
 	  }
 
 	  @Override
 	  public boolean isEmpty(Position position) {
-		// TODO Auto-generated method stub
 		return this.ObjectContainer.isPositionEmpty(position);
 	  }
 	  
@@ -210,23 +206,14 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	  @Override
 	  public boolean isInsideBoard(Position position) {
-		// TODO Auto-generated method stub
 		return position.inBoard();
 	  }		
 
 	  @Override
 	  public int getCycles() {
-		// TODO Auto-generated method stub
 		return this.cycles;
 	  }
 	  
-	 /* @Override
-	  public void update() {
-		  this.cycles++;
-		 
-		  this.zombieManager.update();
-	  }*/
-
 	 public void update() {
 
 		  // 1. Execute pending actions
@@ -255,13 +242,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	  @Override
 	  public String positionToString(Position position) {
-		// TODO Auto-generated method stub
 		return this.ObjectContainer.positionToString(position);
 	  }
 
 	  @Override
 	  public void shoot() {
-		// TODO Auto-generated method stub
 		//this.ObjectContainer.shoot();
 	  }
 
@@ -271,14 +256,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		this.ObjectContainer.doAttack(obj);
 	  }
 
-	  
 	  @Override
 	  public void finishGame(boolean b) {
 		// TODO Auto-generated method stub
 		this.isGameFinished = true;
 	  }
-
-
 
 	  @Override
 	  public boolean hasGameFinished() {
@@ -286,17 +268,10 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		return this.isGameFinished;
 	  }
 
-
-
 	  @Override
 	  public boolean playerQuits() {
-		// TODO Auto-generated method stub
 		return this.playerQuits;
 	  }
-
-
-
-
 
 	  @Override
 	  public boolean playerWins() {
@@ -304,36 +279,25 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		return this.playerWins;
 	  }
 
-
-
 	  @Override
 	  public int getRemainingZombies() {
 		// TODO Auto-generated method stub
 		return this.zombieManager.getRemainingZombies();
 	  }
 
-
-
 	  @Override
 	  public void pWins() {
-		// TODO Auto-generated method stub
 		this.playerWins = true;
 		this.finishGame(true);
 	  }
 
-
-
 	  @Override
 	  public void zombieDied() {
-		// TODO Auto-generated method stub
 		this.zombieManager.zombieDied();
 	  }
 
-
-
 	  @Override
 	  public void ZombiesWin() {
-		// TODO Auto-generated method stub
 			this.finishGame(true);
 	  }
 
@@ -352,7 +316,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	 ///------------------------------------------------------ 
 	 @Override
 	 public void getSun(int suns) {
-		 // TODO Auto-generated method stub
 		 this.sunCoins += suns;
 		 this.caughtSuns++;
 	 }
@@ -360,7 +323,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	 @Override
 	 public int getGeneratedCoins() {
-		// TODO Auto-generated method stub
 		return this.generatedSuns;
 	 }
 
@@ -368,17 +330,19 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	 @Override
 	 public int getCaughtCoins() {
-		// TODO Auto-generated method stub
 		return this.caughtSuns;
 	 }
 
 	 @Override
 	 public int getSuncoins() {
-		 // TODO Auto-generated method stub
 		 return this.sunCoins;
 	 }
+	 
 	 @Override
-	 public String catchSun(int r, int c) {
+	 public String catchSun(int r, int c) throws NotCatchablePositionException{
+		 try {
+			 
+		 
 	     if (this.cycles == this.lastTime) {
 	         return "Ok"; 
 	     }
@@ -388,17 +352,18 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	     this.ObjectContainer.clean();
 
 	     if (!caught) {
-	         return Messages.NO_CATCHABLE_IN_POSITION.formatted(r, c);
-	         
+	         throw new NotCatchablePositionException(Messages.NO_CATCHABLE_IN_POSITION.formatted(r,c));
 	     }
 
 	     this.lastTime = this.cycles; 
 	     return "Ok";
+		 }catch(NotCatchablePositionException ncp) {
+			 throw ncp;
+		 }
 	 }
 	 
 	 @Override
 	 public void addSun(GameObject go) {
-		 // TODO Auto-generated method stub
 		 this.ObjectContainer.addObject(go);
 		 this.generatedSuns++;
 	 }
@@ -406,9 +371,9 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	 
 	 @Override
 	 public void addSun() {
-		 // TODO Auto-generated method stub
 		 this.sunsManager.addSun();
 	 }
+	 
 	///-------------------------------------------------------  
 
 
@@ -417,19 +382,14 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	 
 	 @Override
 	 public String listPlants() {
-		 // TODO Auto-generated method stub
 		 String s = this.plantFactory.list();
 		 return s;
 	 }
 
 	 @Override
 	 public String listZombies() {
-		// TODO Auto-generated method stub
 		return this.zombieFactory.list();
 	 }
-
-
-
 
 
 	 ///---------------------------------------
@@ -456,27 +416,19 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		  return !this.actions.isEmpty();
 		}
 
-
-
 		@Override
 		public void ReceiveDamage(Position nPos, int damage) {
 			// TODO Auto-generated method stub
 			this.ObjectContainer.receiveDamage(nPos,damage);
 		}
 
-
-
 		@Override
 		public void ReceivePlantDamage(Position nPos, int damage) {
-			// TODO Auto-generated method stub
 			this.ObjectContainer.receivePlantDamage(nPos, damage);
 		}
 
-
-
 		@Override
 		public void ReceiveZombieDamage(Position nPos, int damage) {
-			// TODO Auto-generated method stub
 			this.ObjectContainer.receiveZombieDamage(nPos, damage);
 		}
 

@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandExecuteException;
 import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
@@ -25,7 +26,7 @@ public class HelpCommand extends Command {
 	
 	
 	@Override
-	public void execute(GameModel game, GameView view) {
+	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 
 	    StringBuilder result = new StringBuilder();
 
