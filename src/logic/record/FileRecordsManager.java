@@ -87,7 +87,8 @@ public class FileRecordsManager implements RecordsManager  {
 	
 	
 	
-	public int ShowRecord(Level level) throws RecordException{
+	
+	private int getRecord(Level level) throws RecordException{
 		try (Scanner s = new Scanner(new BufferedReader(new FileReader(file)))){
 			
 			boolean found = false;
@@ -117,6 +118,18 @@ public class FileRecordsManager implements RecordsManager  {
 			throw new RecordException(re);
 		}
 
+	}
+
+	@Override
+	public String showRecord(Level level) throws RecordException{
+		// TODO Auto-generated method stub
+		try {
+			int lvl = this.getRecord(level);
+			String result = level.toString() + ":" + lvl;
+			return result;
+		}catch(RecordException re) {
+			throw re;
+		}
 	}
 	
 	

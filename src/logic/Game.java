@@ -9,6 +9,7 @@ import Exceptions.InvalidPositionException;
 import Exceptions.NotCatchablePositionException;
 import Exceptions.NotEnoughSunCoinsException;
 import Exceptions.OPException;
+import Exceptions.RecordException;
 import action.GameAction;
 import control.Level;
 import logic.gameobjects.GameItem;
@@ -19,6 +20,7 @@ import logic.gameobjects.plants.Plant;
 import logic.gameobjects.suns.SunsManager;
 import logic.gameobjects.zombies.Zombie;
 import logic.gameobjects.zombies.ZombieManager;
+import logic.record.FileRecordsManager;
 import logic.record.RecordsManager;
 import view.Messages;
 
@@ -68,6 +70,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			this.caughtSuns = 0;
 			this.lastTime = -1;
 			this.score =0;
+			this.recordsManager = new FileRecordsManager();
 		}
 	  //...
 
@@ -460,9 +463,14 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 
 		@Override
-		public String showRecord() {
+		public String showRecord()throws RecordException {
 			// TODO Auto-generated method stub
-			return null;
+			try {
+				
+				return this.recordsManager.showRecord(this.level);
+			}catch(RecordException re) {
+				throw re;
+			}
 		}
 
 

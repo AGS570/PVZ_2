@@ -2,6 +2,7 @@ package logic;
 
 import Exceptions.AOException;
 import Exceptions.NotCatchablePositionException;
+import Exceptions.RecordException;
 import logic.gameobjects.zombies.Zombie;
 
 
@@ -23,6 +24,6 @@ public interface GameModel {
 	public String listZombies();
 	public void reset(String level, long seed);
 	public String catchSun(int r, int c) throws NotCatchablePositionException;
-	public String showRecord();
+	public String showRecord() throws RecordException;
 	
 }

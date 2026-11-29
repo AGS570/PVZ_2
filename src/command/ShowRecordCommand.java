@@ -2,6 +2,7 @@ package command;
 
 import Exceptions.AOException;
 import Exceptions.CommandExecuteException;
+import Exceptions.RecordException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -34,9 +35,9 @@ public class ShowRecordCommand extends Command{
 		// TODO Auto-generated method stub
 		try {
 			
-			String r = game.addPlantCheat(this.plantWords);
-			if(!r.equalsIgnoreCase("ok"))view.showError(r);
-			}catch(AOException aoe) {
+			view.showMessage(game.showRecord());
+			
+			}catch(RecordException aoe) {
 				throw new CommandExecuteException(aoe);
 			}
 	}
