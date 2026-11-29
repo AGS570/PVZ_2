@@ -4,6 +4,10 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Random;
 
+import Exceptions.AOException;
+import Exceptions.InvalidPositionException;
+import Exceptions.NotEnoughSunCoinsException;
+import Exceptions.OPException;
 import action.GameAction;
 import control.Level;
 import logic.gameobjects.GameItem;
@@ -109,32 +113,54 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  ///----------------------------------
 	  //Preguntatr
 	  @Override
-	  public String addPlant(String[] commandWords) {
-		// TODO Auto-generated method stub
-		  Plant p = this.plantFactory.parse(commandWords, this);
-		  if(p != null) {
+	  public String addPlant(String[] commandWords) throws AOException{
+
+		  try { 
+			  
+			  Plant p= this.plantFactory.parse(commandWords, this);
+		  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				    return Messages.INVALID_POSITION;
-				}
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.toString());
+			  }
+			  /*if(p != null) {
+				  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
+					  throw new InvalidPositionException(Messages.INVALID_POSITION);
+				  }
+			  }*/
+		  
 			  if(canAfford(p.getCost())) {
 				  this.ObjectContainer.addObject(p);
-				  return "Ok";
-			  }else return Messages.NOT_ENOUGH_COINS;
+					 return "Ok";
+			  }else throw new NotEnoughSunCoinsException(Messages.NOT_ENOUGH_COINS);
+		  
+		  }catch(OPException ope) {
+			  throw new AOException(ope);
+		  }catch(NotEnoughSunCoinsException nese) {
+			  throw new AOException(nese);
+		  }catch(InvalidPositionException ipe) {
+			  throw new AOException(ipe);
 		  }
-		  else return Messages.INVALID_GAME_OBJECT;
+			  
+		   //return Messages.INVALID_GAME_OBJECT;
 	  }
 	  
 	  @Override
-	  public String addPlantCheat(String[] plantWords) {
-		  Plant p = this.plantFactory.parse(plantWords, this);
-		  if(p != null) {
+	  public String addPlantCheat(String[] plantWords) throws AOException{
+		  try { 
+			  Plant p = this.plantFactory.parse(plantWords, this);
+			  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				    return Messages.INVALID_POSITION;
-				}
-				  this.ObjectContainer.addObject(p);
-				  return "Ok";
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.toString());
+			  }
+			  this.ObjectContainer.addObject(p);
+			  return "Ok";
+			  
+	  
+		  }catch(OPException ope) {
+			  throw new AOException(ope);
+		  }catch(InvalidPositionException ipe) {
+			  throw new AOException(ipe);
 		  }
-		  else return Messages.INVALID_GAME_OBJECT;
 	  }
 	  //------------------------------------------
 	  @Override
@@ -144,16 +170,25 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  }
 	  
 	  @Override
-	  public String addZombie(String[] zombieWords) {
-		  Zombie p = this.zombieFactory.parse(zombieWords, this);
-		  if(p != null) {
+	  public String addZombie(String[] zombieWords)  throws AOException{
+		 
+		  
+		  
+		  try { 
+			  Zombie p = this.zombieFactory.parse(zombieWords, this);
+			  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				    return Messages.INVALID_POSITION;
-				}
-				  this.ObjectContainer.addObject(p);
-				  return "Ok";
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.toString());
+			  }
+			  
+			  this.ObjectContainer.addObject(p);
+			  return "Ok";
+	  
+		  }catch(OPException ope) {
+			  throw new AOException(ope);
+		  }catch(InvalidPositionException ipe) {
+			  throw new AOException(ipe);
 		  }
-		  else return Messages.INVALID_GAME_OBJECT;
 	  }
 	  
 	  ///---------------------------------------------------------------

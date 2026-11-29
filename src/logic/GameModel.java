@@ -1,13 +1,15 @@
 package logic;
 
+import Exceptions.AOException;
 import logic.gameobjects.zombies.Zombie;
 
 
 public interface GameModel {
 	public void reset();
 	public void help();
-	public String addPlant(String[] commandWords);
-	public String addZombie(String[] zombieWords);
+	public String addPlant(String[] commandWords) throws AOException;
+	public String addZombie(String[] zombieWords)throws AOException;
+	public String addPlantCheat(String[] plantWords)throws AOException;
 	public void quit();
 	public void finishGame(boolean b);
 	public boolean hasGameFinished();
@@ -18,7 +20,6 @@ public interface GameModel {
 	void zombieDied();
 	void ZombiesWin();
 	public String listZombies();
-	public String addPlantCheat(String[] plantWords);
 	public void reset(String level, long seed);
 	public String catchSun(int r, int c);
 	

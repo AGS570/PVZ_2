@@ -1,10 +1,11 @@
 package logic.gameobjects.factory;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-
+import Exceptions.OPException;
 import logic.GameWorld;
 import logic.Position;
 import logic.gameobjects.plants.CherryBomb;
@@ -25,7 +26,7 @@ public class PlantFactory {
 	  );
 
 
-	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) {
+	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws IOException {
 		    if (plantName == null || game == null || position == null) {
 		        return null;
 		    }
@@ -58,7 +59,8 @@ public class PlantFactory {
 		            
 		    }
 
-		    return null;
+		    throw new IOException(Messages.INVALID_GAME_OBJECT);
+		    //return null;
 		}
 
 	  public static List<Plant> getAvailablePlants() {
@@ -68,16 +70,25 @@ public class PlantFactory {
 
 	  
 	  
-	  public Plant parse(String[] commandWords, GameWorld game) {
-		  if(commandWords == null || commandWords.length != 4) return null;
-		  int r = Integer.parseInt(commandWords[2]);
-		  int c = Integer.parseInt(commandWords[3]);
+	  public Plant parse(String[] commandWords, GameWorld game) throws OPException {
+		  if(commandWords == null || commandWords.length != 4) throw new OPException(Messages.COMMAND_PARAMETERS_MISSING);
 		  
-		  Position p = new Position(r,c);
+			 
+		  try {
+			  
+			  int r = Integer.parseInt(commandWords[2]);
+			  int c = Integer.parseInt(commandWords[3]);
+	
+			  Position p = new Position(r,c);
+			  
+			  return spawnPlant(commandWords[1], game, p);
 		  
-		  //if (!p.inBoard() ) return null;
-      	  //if(!game.isEmpty(p)) return null;
-		  return spawnPlant(commandWords[1], game, p);
+		  }catch(NumberFormatException nfe) {
+			  throw new OPException(nfe);
+		  }catch(IOException ioe) {
+			  throw new OPException(ioe);
+		  }
+		  
 	  }
 
 	  public String list() {

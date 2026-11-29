@@ -1,5 +1,6 @@
 package command;
 
+import Exceptions.CommandExecuteException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
@@ -19,7 +20,7 @@ public class ExitCommand extends Command{
 
 	
 	@Override
-	public void execute(GameModel game, GameView view) {
+	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 		// TODO Auto-generated method stub
 		game.quit();
 	}

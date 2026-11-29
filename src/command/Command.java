@@ -34,7 +34,7 @@ public abstract class Command {
 	
 	public static Command parse(String[] commandWords) throws CommandParseException {
 			
-		if (commandWords.length == 0) return null;
+		if (commandWords.length == 0) throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		  for( Command command : AVAILABLE_COMMANDS)
 			  if (command.matchCommand(commandWords[0])) {
 				  try {
@@ -49,7 +49,7 @@ public abstract class Command {
 	  public abstract boolean matchCommand(String s);
 
 	  public Command create(String[] commandWords) throws CommandParseException{
-			// TODO Auto-generated method stub
+			// TODO Auto-generated method stubwww
 			if (commandWords.length != 0) {
 			    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 			  }

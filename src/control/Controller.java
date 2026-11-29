@@ -2,6 +2,7 @@ package control;
 
 
 
+import Exceptions.GameException;
 import command.Command;
 import logic.GameModel;
 import logic.GameStatus;
@@ -39,6 +40,8 @@ public class Controller {
 		view.showGame();
 		while (!game.hasGameFinished() && !game.playerQuits()) {
 			   // 2. Ask for user action
+			try {
+				
 			    String[] words = view.getPrompt();
 			    Command command = Command.parse(words);
 			    if (command != null) {
@@ -54,7 +57,10 @@ public class Controller {
 			    	//this.game.update();
 				    this.view.showGame();
 			    }
+			}catch(GameException ge) {
+				view.showError(ge.getMessage());
 			}
+		}
 		if (!game.hasGameFinished()) {
 		    view.showMessage(Messages.PLAYER_QUITS);
 		} else if (game.playerWins()) {

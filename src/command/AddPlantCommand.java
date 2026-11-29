@@ -1,5 +1,7 @@
 package command;
 
+import Exceptions.AOException;
+import Exceptions.CommandExecuteException;
 import Exceptions.CommandParseException;
 import logic.GameModel;
 import view.GameView;
@@ -39,10 +41,13 @@ public class AddPlantCommand extends Command{
 	}
 
 	@Override
-	public void execute(GameModel game, GameView view) {
+	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 		// TODO Auto-generated method stub
-		
-		String r = game.addPlant(this.plantWords);
-		if(!r.equalsIgnoreCase("ok"))view.showError(r);
+		try {	
+			String r = game.addPlant(this.plantWords);
+			if(!r.equalsIgnoreCase("ok"))view.showError(r);
+		}catch(AOException aoe) {
+			throw new CommandExecuteException(aoe);
+		}
 	}
 }

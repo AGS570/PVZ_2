@@ -1,9 +1,11 @@
 package logic.gameobjects.factory;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import Exceptions.OPException;
 import logic.GameWorld;
 import logic.Position;
 import logic.gameobjects.zombies.BucketHeadZombie;
@@ -22,7 +24,7 @@ public class ZombieFactory {
 		  );
 
 
-		  public static Zombie spawnZombie(String ZombieName, GameWorld game, Position position) {
+		  public static Zombie spawnZombie(String ZombieName, GameWorld game, Position position) throws IOException{
 			    if (ZombieName == null || game == null || position == null) {
 			        return null;
 			    }
@@ -48,7 +50,7 @@ public class ZombieFactory {
 			        	return new CommonZombie(game, position);
 			    }
 
-			    return null;
+			    throw new IOException(Messages.INVALID_GAME_OBJECT);
 			}
 
 		  public static List<Zombie> getAvailableZombies() {
@@ -58,16 +60,31 @@ public class ZombieFactory {
 
 		  
 		  
-		  public Zombie parse(String[] commandWords, GameWorld game) {
-			  if(commandWords == null || commandWords.length != 4) return null;
-			  int r = Integer.parseInt(commandWords[2]);
-			  int c = Integer.parseInt(commandWords[3]);
+		  public Zombie parse(String[] commandWords, GameWorld game) throws OPException{
+			  if(commandWords == null || commandWords.length != 4) throw new OPException(Messages.COMMAND_PARAMETERS_MISSING);
 			  
-			  Position p = new Position(r,c);
+			 
+			  try {
+				  
+				  int r = Integer.parseInt(commandWords[2]);
+				  int c = Integer.parseInt(commandWords[3]);
+		
+				  Position p = new Position(r,c);
+				  
+				  return spawnZombie(commandWords[1], game, p);
+			  
+			  }catch(NumberFormatException nfe) {
+				  throw new OPException(nfe);
+			  }catch(IOException ioe) {
+				  throw new OPException(ioe);
+			  }
+			  
 			  
 			  //if (!p.inBoard() ) return null;
 	      	  //if(!game.isEmpty(p)) return null;
-			  return spawnZombie(commandWords[1], game, p);
+			  
+			  
+				  
 		  }
 
 		  public String list() {
