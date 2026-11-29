@@ -19,6 +19,7 @@ import logic.gameobjects.plants.Plant;
 import logic.gameobjects.suns.SunsManager;
 import logic.gameobjects.zombies.Zombie;
 import logic.gameobjects.zombies.ZombieManager;
+import logic.record.RecordsManager;
 import view.Messages;
 
 public class Game implements GameStatus, GameWorld, GameModel {
@@ -42,6 +43,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  private int caughtSuns;
 	  private long seed;
 	  private int score;
+	  private RecordsManager recordsManager;
 	  
 	  ///------------
 	  ///Revisar
@@ -453,6 +455,14 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		@Override
 		public int getRemainingZombies() {
 			return this.zombieManager.getRemainingZombies();
+		}
+
+
+
+		@Override
+		public String showRecord() {
+			// TODO Auto-generated method stub
+			return null;
 		}
 
 

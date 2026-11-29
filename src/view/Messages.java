@@ -191,12 +191,21 @@ public class Messages {
 
 	public static final String NO_CATCHABLE_IN_POSITION = "No sun in (%d, %d)";
 
+	public static final String COMMAND_RECORD_NAME = "record";
+	public static final String COMMAND_RECORD_SHORTCUT = "o";
+	public static final String COMMAND_RECORD_DETAILS = "Rec[o]rd";
+	public static final String COMMAND_RECORD_HELP = "show record of the current level";
+
+	public static final String RECORD = "%s record is %d";
+
 
 	public static final String RECORD_FILE_NOT_FOUND = "Record file '%s' does not exist";
 	public static final String RECORD_FILE_NOT_READABLE = "Record file '%s' cannot be read";
 	public static final String RECORD_FILE_CORRUPTED = "Record file '%s' is corrupted: invalid line '%s'";
 	public static final String RECORD_FILE_NOT_WRITABLE = "Record file '%s' cannot be written";
 
+	public static final String RECORD_DIFFICULTY_NOT_FOUND = "There is no record registered for level '%'";
+	
 	public static final String ALREADY_CAUGHT_SUN = "A sun has been caught in this cycle";
 
 	/**

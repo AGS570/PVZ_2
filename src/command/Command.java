@@ -21,7 +21,8 @@ public abstract class Command {
 	      new HelpCommand(),
 	      new ExitCommand(),
 	      new UpdateCommand(),
-	      new CatchCommand()
+	      new CatchCommand(),
+	      new ShowRecordCommand()
 	 );
 	  
 	  //...
