@@ -1,5 +1,6 @@
 package action;
 
+import logic.DeathCause;
 import logic.GameWorld;
 import logic.Position;
 import utils.Utilidades.EQUIPOS;
@@ -12,6 +13,6 @@ public class PlantExplosionAction extends ExplosionAction{
 	}
 		@Override
 		protected void doDamage(GameWorld game, Position nPos) {
-			game.ReceivePlantDamage(nPos, damage);
+			game.ReceivePlantDamage(nPos, damage, DeathCause.EXPLOSION);
 		}
 }

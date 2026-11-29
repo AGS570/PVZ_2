@@ -16,5 +16,7 @@ public interface GameStatus {
 	int getGeneratedCoins();
 
 	int getCaughtCoins();
-
+	
+	int getScore();
+	
 }

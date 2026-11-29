@@ -41,7 +41,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  private int generatedSuns;
 	  private int caughtSuns;
 	  private long seed;
-	  
+	  private int score;
 	  
 	  ///------------
 	  ///Revisar
@@ -65,9 +65,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			this.generatedSuns = 0;
 			this.caughtSuns = 0;
 			this.lastTime = -1;
-			
-			
-			
+			this.score =0;
 		}
 	  //...
 
@@ -97,7 +95,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	    this.sunsManager = new SunsManager(this, this.level, rand);
 	    this.generatedSuns = 0;
 	    this.caughtSuns = 0;
-
+	    this.score =0;
 	    this.lastTime = -1;
 	    
 		  
@@ -200,19 +198,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  @Override
 	  public boolean isEmpty(Position position) {
 		return this.ObjectContainer.isPositionEmpty(position);
-	  }
-	  
-	  
+	  }  
 
 	  @Override
 	  public boolean isInsideBoard(Position position) {
 		return position.inBoard();
 	  }		
-
-	  @Override
-	  public int getCycles() {
-		return this.cycles;
-	  }
 	  
 	 public void update() {
 
@@ -279,11 +270,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		return this.playerWins;
 	  }
 
-	  @Override
-	  public int getRemainingZombies() {
-		// TODO Auto-generated method stub
-		return this.zombieManager.getRemainingZombies();
-	  }
+	  
 
 	  @Override
 	  public void pWins() {
@@ -321,23 +308,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	 }
 
 
-	 @Override
-	 public int getGeneratedCoins() {
-		return this.generatedSuns;
-	 }
-
-
-
-	 @Override
-	 public int getCaughtCoins() {
-		return this.caughtSuns;
-	 }
-
-	 @Override
-	 public int getSuncoins() {
-		 return this.sunCoins;
-	 }
-	 
 	 @Override
 	 public String catchSun(int r, int c) throws NotCatchablePositionException{
 		 try {
@@ -417,25 +387,73 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		}
 
 		@Override
-		public void ReceiveDamage(Position nPos, int damage) {
+		public void ReceiveDamage(Position nPos, int damage, DeathCause dc) {
 			// TODO Auto-generated method stub
-			this.ObjectContainer.receiveDamage(nPos,damage);
+			this.ObjectContainer.receiveDamage(nPos,damage,dc);
 		}
 
 		@Override
-		public void ReceivePlantDamage(Position nPos, int damage) {
-			this.ObjectContainer.receivePlantDamage(nPos, damage);
+		public void ReceivePlantDamage(Position nPos, int damage, DeathCause dc) {
+			this.ObjectContainer.receivePlantDamage(nPos, damage, dc);
 		}
 
 		@Override
-		public void ReceiveZombieDamage(Position nPos, int damage) {
-			this.ObjectContainer.receiveZombieDamage(nPos, damage);
+		public void ReceiveZombieDamage(Position nPos, int damage, DeathCause dc) {
+			this.ObjectContainer.receiveZombieDamage(nPos, damage,dc);
 		}
 
+		
+///-------------------------------------
+/// PUNTOS
+/// ----------------------------------
+		public void addPoints(int points) {
+		    this.score += points;
+		}
 
+		@Override
+		public void AddPoints(DeathCause dc) {
+			// TODO Auto-generated method stub
+			if(dc == DeathCause.NORMAL) this.addPoints(10);
+			if(dc == DeathCause.EXPLOSION)this.addPoints(20);
+		}
+		
+		
+		
+		
+////---------------------------------------------------
+/// Geters para Controlador
+/// -----------------------------------------------
 
+		@Override
+		public int getScore() {
+			// TODO Auto-generated method stub
+			return this.score;
+		}
 
-
+		@Override
+		public int getGeneratedCoins() {
+			return this.generatedSuns;
+		}
+		
+		@Override
+		public int getCaughtCoins() {
+			return this.caughtSuns;
+		}
+		
+		@Override
+		public int getSuncoins() {
+			return this.sunCoins;
+		}
+		
+		@Override
+		public int getCycles() {
+			return this.cycles;
+		}
+		
+		@Override
+		public int getRemainingZombies() {
+			return this.zombieManager.getRemainingZombies();
+		}
 
 
 

@@ -1,5 +1,6 @@
 package logic.gameobjects.zombies;
 
+import logic.DeathCause;
 import logic.GameWorld;
 import logic.Position;
 import logic.gameobjects.GameItem;
@@ -141,13 +142,15 @@ public abstract class Zombie extends GameObject{
 
 	        this.health -= damage;
 	        this.checkHealth();
+	        if(!this.isAlive)this.game.AddPoints(DeathCause.NORMAL);
 	        return true;
 	}
 
 	@Override
-	public boolean receivePlantDamage(int damage) {
+	public boolean receivePlantDamage(int damage, DeathCause dc) {
 		this.health -= damage;
     	this.checkHealth();
+    	if(!this.isAlive)this.game.AddPoints(dc);
     	return true;
     }
 	

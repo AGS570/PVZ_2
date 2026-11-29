@@ -1,6 +1,7 @@
 
 package logic.gameobjects;
 
+import logic.DeathCause;
 import logic.GameWorld;
 import logic.Position;
 
@@ -87,17 +88,17 @@ public abstract class GameObject implements GameItem {
 		return false;
 	}
     
-    public boolean receiveDamage(int damage) {
+    public boolean receiveDamage(int damage, DeathCause dc) {
     	this.health -= damage;
     	this.checkHealth();
     	return true;
     }
     
-    public boolean receiveZombieDamage(int damage) {
+    public boolean receiveZombieDamage(int damage, DeathCause dc) {
     	return false;
     }
     
-    public boolean receivePlantDamage(int damage) {
+    public boolean receivePlantDamage(int damage, DeathCause dc) {
     	return false;
     }
     

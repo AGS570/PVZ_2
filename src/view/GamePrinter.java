@@ -71,6 +71,7 @@ public class GamePrinter implements GameView {
 		buffer.append(String.format(Messages.REMAINING_ZOMBIES, this.game.getRemainingZombies()));
 		buffer.append(String.format(Messages.GENERATED_SUNS, this.game.getGeneratedCoins()));
 		buffer.append(String.format(Messages.CAUGHT_SUNS, this.game.getCaughtCoins()));
+		buffer.append(String.format(Messages.POINTS, this.game.getScore()));
 		return buffer.toString();
 	}
 

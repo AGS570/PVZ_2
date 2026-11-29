@@ -1,6 +1,6 @@
 package Exceptions;
 
-public class OPException extends Exception {
+public class OPException extends GameException {
 
 	public OPException () {super();}
 	public OPException(String message){ super(message) ;}

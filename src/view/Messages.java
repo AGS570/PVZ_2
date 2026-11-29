@@ -61,6 +61,8 @@ public class Messages {
 
 	public static final String INVALID_COMMAND = "Invalid command";
 
+	public static final String POINTS = "Score: %d%n";
+	
 	// Game objects
 	public static final String GAME_OBJECT_ICON = "%2s[%02d]";
 	public static final String PLANT_DESCRIPTION = "%s: cost='%d' suncoins, damage='%d', endurance='%d'";

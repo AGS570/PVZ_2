@@ -2,6 +2,7 @@ package action;
 
 import java.util.ArrayList;
 
+import logic.DeathCause;
 import logic.GameWorld;
 import logic.Position;
 import utils.Utilidades;
@@ -35,7 +36,7 @@ public class ExplosionAction implements GameAction{
 	
 	protected void doDamage(GameWorld game, Position nPos) {
 		// TODO Auto-generated method stub
-		game.ReceiveDamage(nPos, damage);
+		game.ReceiveDamage(nPos, damage,DeathCause.EXPLOSION);
 	}
 
 	

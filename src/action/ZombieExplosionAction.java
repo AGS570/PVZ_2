@@ -1,5 +1,6 @@
 package action;
 
+import logic.DeathCause;
 import logic.GameWorld;
 import logic.Position;
 
@@ -10,6 +11,6 @@ public class ZombieExplosionAction extends ExplosionAction{
 	}
 		@Override
 		protected void doDamage(GameWorld game, Position nPos) {
-			game.ReceiveZombieDamage(nPos, damage);
+			game.ReceiveZombieDamage(nPos, damage, DeathCause.EXPLOSION);
 		}
 }

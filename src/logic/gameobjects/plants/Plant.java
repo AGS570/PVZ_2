@@ -1,5 +1,6 @@
 package logic.gameobjects.plants;
 
+import logic.DeathCause;
 import logic.GameWorld;
 import logic.Position;
 import logic.gameobjects.GameItem;
@@ -90,7 +91,7 @@ public boolean receiveAttack(PeaShooter obj, int damage) {
 }
 
 @Override
-public boolean receiveZombieDamage(int damage) {
+public boolean receiveZombieDamage(int damage,DeathCause dc) {
 	this.health -= damage;
 	this.checkHealth();
 	return true;

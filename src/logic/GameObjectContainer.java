@@ -87,24 +87,24 @@ public class GameObjectContainer {
 		    return result.length() > 0 ? result.toString() : " ";
 		}
 	
-	  public void receiveDamage(Position nPos, int damage) {
+	  public void receiveDamage(Position nPos, int damage, DeathCause dc) {
 		// TODO Auto-generated method stub
 		for(GameObject o: this.gameObjects) {
-			if(o.isInPosition(nPos))o.receiveDamage(damage);
+			if(o.isInPosition(nPos))o.receiveDamage(damage,dc);
 		}
 	}
 	  
-	  public void receivePlantDamage(Position nPos, int damage) {
+	  public void receivePlantDamage(Position nPos, int damage, DeathCause dc) {
 			// TODO Auto-generated method stub
 			for(GameObject o: this.gameObjects) {
-				if(o.isInPosition(nPos))o.receivePlantDamage(damage);
+				if(o.isInPosition(nPos))o.receivePlantDamage(damage, dc);
 			}
 		}
 	  
-	  public void receiveZombieDamage(Position nPos, int damage) {
+	  public void receiveZombieDamage(Position nPos, int damage, DeathCause dc) {
 			// TODO Auto-generated method stub
 			for(GameObject o: this.gameObjects) {
-				if(o.isInPosition(nPos))o.receiveZombieDamage(damage);
+				if(o.isInPosition(nPos))o.receiveZombieDamage(damage, dc);
 			}
 		}
 	  public boolean catchSuns(Position nPos) {
