@@ -32,13 +32,7 @@ public class Sun extends GameObject{
 		
 	}
 
-	public Sun(GameWorld game, Position np, int sc) {
-		super(game,np);
-		// TODO Auto-generated constructor stub
-		timer = 11;
-		this.sunCoins = sc;
-		
-	}
+
 	
 	@Override
 	public boolean isInExplosionRange(GameItem other) {

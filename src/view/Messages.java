@@ -139,7 +139,7 @@ public class Messages {
 	
 	public static final String COMMAND_ADD_PLANT_CHEAT_NAME = "addc";
 	public static final String COMMAND_ADD_PLANT_CHEAT_SHORTCUT = "ac";
-	public static final String COMMAND_ADD_PLANT_CHEAT_DETAILS = "[a]dd <plant> <col> <row>";
+	public static final String COMMAND_ADD_PLANT_CHEAT_DETAILS = "[a]dd [c]heat <plant> <col> <row>";
 	public static final String COMMAND_ADD_PLANT_CHEAT_HELP = "add a plant in position (col, row)";
 
 	public static final String COMMAND_ADD_ZOMBIE_NAME = "addZombie";

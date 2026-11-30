@@ -31,6 +31,7 @@ public class ExplosiveZombie extends Zombie{
 	@Override
 	 public void checkHealth() {
         if (this.health <= 0 && this.isAlive) {
+        	this.health=0;
             this.death();
             this.game.pushAction(new ZombieExplosionAction(this.position,this.exDamage)); 
         }
