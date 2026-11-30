@@ -25,5 +25,6 @@ public interface GameModel {
 	public void reset(String level, long seed);
 	public String catchSun(int r, int c) throws NotCatchablePositionException;
 	public String showRecord() throws RecordException;
+	public void saveRecord() throws RecordException;
 	
 }

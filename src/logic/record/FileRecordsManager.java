@@ -27,9 +27,10 @@ public class FileRecordsManager implements RecordsManager  {
 	}
 	
 	public FileRecordsManager() {
-		this.file = "records.txt";
+		this.file = "PVZ_2/src/record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
 	}
 	
+	@Override
 	public void saveRecord(Level level, int score) throws RecordException{
 		ArrayList<String> list = new ArrayList<String>();
 		try (Scanner s = new Scanner(new BufferedReader(new FileReader(file)))){	
@@ -87,8 +88,8 @@ public class FileRecordsManager implements RecordsManager  {
 	
 	
 	
-	
-	private int getRecord(Level level) throws RecordException{
+	@Override
+	public int getRecord(Level level) throws RecordException{
 		try (Scanner s = new Scanner(new BufferedReader(new FileReader(file)))){
 			
 			boolean found = false;
@@ -125,7 +126,7 @@ public class FileRecordsManager implements RecordsManager  {
 		// TODO Auto-generated method stub
 		try {
 			int lvl = this.getRecord(level);
-			String result = level.toString() + ":" + lvl;
+			String result = Messages.RECORD.formatted(level.toString(), lvl);
 			return result;
 		}catch(RecordException re) {
 			throw re;

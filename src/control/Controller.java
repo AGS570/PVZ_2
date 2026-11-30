@@ -68,6 +68,12 @@ public class Controller {
 		} else {
 		    view.showMessage(Messages.ZOMBIES_WIN);
 		}
+		
+		try {
+		    game.saveRecord();
+		} catch (GameException ge) {
+		    view.showError(ge.getMessage());
+		}
 	}
 
 }

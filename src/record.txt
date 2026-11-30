@@ -1,0 +1,2 @@
+INSANE:10
+EASY:10
