@@ -41,14 +41,16 @@ public class FileRecordsManager implements RecordsManager  {
 		///-------------------------------------
 		try (BufferedWriter wr = new BufferedWriter((new FileWriter(file)));){	
 			String newLine;
+			boolean found = false;
 			for(int i =0; i < list.size();i++) {
 				int index = list.get(i).indexOf(":");
 				 String difficulty = list.get(i).substring(0, index);
 				 int record = Integer.parseInt(list.get(i).substring(index+1));
 				 
 				 newLine = list.get(i);
+				 
 				 if(level.equals(Level.valueOfIgnoreCase(difficulty))) {
-					 
+					 found = true;
 					 if(score > record) {
 						 newLine = difficulty + ":" + score;
 						 list.set(i, newLine);
@@ -60,7 +62,12 @@ public class FileRecordsManager implements RecordsManager  {
 				 }
 				wr.write(newLine);
 				wr.newLine();
-			}			
+			}
+			if(!found) {
+				String line = level.toString() + ":" + score;
+				wr.write(line);
+				wr.newLine();
+			}
 		} catch (IOException|NumberFormatException ex) {
 			throw new RecordException(ex);
 		}
