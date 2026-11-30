@@ -71,7 +71,7 @@ public class PlantFactory {
 	  
 	  
 	  public Plant parse(String[] commandWords, GameWorld game) throws OPException {
-		  if(commandWords == null || commandWords.length <= 4) throw new OPException(Messages.COMMAND_PARAMETERS_MISSING);
+		  if(commandWords == null || commandWords.length < 4) throw new OPException(Messages.COMMAND_PARAMETERS_MISSING);
 		  
 			 
 		  try {
