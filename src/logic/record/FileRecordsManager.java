@@ -29,6 +29,7 @@ public class FileRecordsManager implements RecordsManager  {
 	
 	public FileRecordsManager() {
 		this.file = "PVZ_2/src/record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
+		list = new ArrayList<String>();
 	}
 	
 	
@@ -71,7 +72,6 @@ public class FileRecordsManager implements RecordsManager  {
 
 	@Override
 	public String showRecord(Level level) throws RecordException{
-		// TODO Auto-generated method stub
 		try {
 			int lvl = this.getRecord(level);
 			String result = Messages.RECORD.formatted(level.toString(), lvl);
@@ -83,10 +83,9 @@ public class FileRecordsManager implements RecordsManager  {
 
 	@Override
 	public void loadRecord(String fileName) throws RecordException{
-		// TODO Auto-generated method stub
-		try (Scanner s = new Scanner(new BufferedReader(new FileReader(fileName)))) {	
+		try (Scanner s = new Scanner(new BufferedReader(new FileReader(this.file)))) {	
 			
-			int lineNum =0;
+			int lineNum =1;
 			while (s.hasNextLine()) {
 				 String line = s.nextLine();
 				 int index = line.indexOf(":");
@@ -96,14 +95,21 @@ public class FileRecordsManager implements RecordsManager  {
 	             }
 				 
 				 String difficulty = line.substring(0, index);
-				 int record = Integer.parseInt(line.substring(index+1));
+				 int record =-1;
+				 
+				 try {
+					 
+						record = Integer.parseInt(line.substring(index+1));
+				 }catch(NumberFormatException ex) {
+					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file,lineNum)+" " + ex.getMessage(),ex);
+				 }
 				 if(record < 0) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,lineNum));
 				 }
 				 
 				 Level nl = Level.valueOfIgnoreCase(difficulty);
 				 if(nl == null) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,lineNum));
 				 }
 				 
 				 
@@ -113,7 +119,7 @@ public class FileRecordsManager implements RecordsManager  {
 			
 			
 		}catch(IOException|NumberFormatException ex) {
-			throw new RecordException(ex);
+			throw new RecordException(Messages.RECORD_FILE_CORRUPTED+" " + ex.getMessage(),ex);
 		}
 	}
 	
@@ -131,7 +137,7 @@ public class FileRecordsManager implements RecordsManager  {
 			 
 			 Level nl = Level.valueOfIgnoreCase(difficulty);
 			 if(nl == null) {
-				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED + " ");
 			 }
 			 
 			 if(level.equals(nl)) {

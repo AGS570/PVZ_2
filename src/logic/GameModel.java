@@ -26,5 +26,6 @@ public interface GameModel {
 	public String catchSun(int r, int c) throws NotCatchablePositionException;
 	public String showRecord() throws RecordException;
 	public void saveRecord() throws RecordException;
+	public void loadRecords() throws RecordException;
 	
 }

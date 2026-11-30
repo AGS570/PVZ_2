@@ -3,6 +3,7 @@ package control;
 
 
 import Exceptions.GameException;
+import Exceptions.RecordException;
 import command.Command;
 import logic.GameModel;
 import logic.GameStatus;
@@ -37,6 +38,10 @@ public class Controller {
 	 * Runs the game logic.
 	 */
 	public void run() {
+		try {
+			game.loadRecords();
+			
+		
 		view.showGame();
 		while (!game.hasGameFinished() && !game.playerQuits()) {
 			   // 2. Ask for user action
@@ -73,6 +78,9 @@ public class Controller {
 		    game.saveRecord();
 		} catch (GameException ge) {
 		    view.showError(ge.getMessage());
+		}
+		}catch(RecordException re) {
+			view.showError(re.getMessage());
 		}
 	}
 

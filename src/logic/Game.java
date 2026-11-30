@@ -462,7 +462,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 
 
-		@Override
+		
 		public String showRecord()throws RecordException {
 			// TODO Auto-generated method stub
 			try {
@@ -472,12 +472,17 @@ public class Game implements GameStatus, GameWorld, GameModel {
 				throw re;
 			}
 		}
-		@Override
+		
 		public void saveRecord() throws RecordException {
 			this.recordsManager.saveRecord(this.level, this.score);
 		}
+		@Override
+		public void loadRecords() throws RecordException {
+			// TODO Auto-generated method stub
+			this.recordsManager.loadRecord("");
+		}
 
-
-
+		
+		
 
 	}
