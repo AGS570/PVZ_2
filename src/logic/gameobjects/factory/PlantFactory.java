@@ -1,6 +1,7 @@
 package logic.gameobjects.factory;
 
-import java.io.IOException;
+
+import java.io.InvalidObjectException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -13,7 +14,6 @@ import logic.gameobjects.plants.PeaShooter;
 import logic.gameobjects.plants.Plant;
 import logic.gameobjects.plants.SunFlower;
 import logic.gameobjects.plants.WallNut;
-import utils.Utilidades;
 import view.Messages;
 
 public class PlantFactory {
@@ -26,7 +26,7 @@ public class PlantFactory {
 	  );
 
 
-	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws IOException {
+	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws InvalidObjectException {
 		    if (plantName == null || game == null || position == null) {
 		        return null;
 		    }
@@ -59,7 +59,7 @@ public class PlantFactory {
 		            
 		    }
 
-		    throw new IOException(Messages.INVALID_GAME_OBJECT);
+		    throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);
 		    //return null;
 		}
 
@@ -85,7 +85,7 @@ public class PlantFactory {
 		  
 		  }catch(NumberFormatException nfe) {
 			  throw new OPException(nfe);
-		  }catch(IOException ioe) {
+		  }catch(InvalidObjectException ioe) {
 			  throw new OPException(ioe);
 		  }
 		  

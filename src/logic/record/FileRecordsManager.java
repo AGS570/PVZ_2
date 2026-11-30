@@ -21,21 +21,72 @@ import view.Messages;
 public class FileRecordsManager implements RecordsManager  {
 
 	private String file ;
-	
+	ArrayList<String> list;
 	public FileRecordsManager(String file) {
 		this.file = file;
+		list = new ArrayList<String>();
 	}
 	
 	public FileRecordsManager() {
 		this.file = "PVZ_2/src/record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
 	}
 	
+	
+	
 	@Override
 	public void saveRecord(Level level, int score) throws RecordException{
-		ArrayList<String> list = new ArrayList<String>();
-		try (Scanner s = new Scanner(new BufferedReader(new FileReader(file)))){	
-			boolean found = false;
-			int lineNum =0;;
+		
+		
+		///-------------------------------------
+		try (BufferedWriter wr = new BufferedWriter((new FileWriter(file)));){	
+			String newLine;
+			for(int i =0; i < list.size();i++) {
+				int index = list.get(i).indexOf(":");
+				 String difficulty = list.get(i).substring(0, index);
+				 int record = Integer.parseInt(list.get(i).substring(index+1));
+				 
+				 newLine = list.get(i);
+				 if(level.equals(Level.valueOfIgnoreCase(difficulty))) {
+					 
+					 if(score > record) {
+						 newLine = difficulty + ":" + score;
+						 list.set(i, newLine);
+					 }else {
+						 newLine = list.get(i);
+					 }
+				 }else {
+					 newLine = list.get(i);
+				 }
+				wr.write(newLine);
+				wr.newLine();
+			}			
+		} catch (IOException|NumberFormatException ex) {
+			throw new RecordException(ex);
+		}
+	}
+	
+	
+	
+
+
+	@Override
+	public String showRecord(Level level) throws RecordException{
+		// TODO Auto-generated method stub
+		try {
+			int lvl = this.getRecord(level);
+			String result = Messages.RECORD.formatted(level.toString(), lvl);
+			return result;
+		}catch(RecordException re) {
+			throw re;
+		}
+	}
+
+	@Override
+	public void loadRecord(String fileName) throws RecordException{
+		// TODO Auto-generated method stub
+		try (Scanner s = new Scanner(new BufferedReader(new FileReader(fileName)))) {	
+			
+			int lineNum =0;
 			while (s.hasNextLine()) {
 				 String line = s.nextLine();
 				 int index = line.indexOf(":");
@@ -56,85 +107,40 @@ public class FileRecordsManager implements RecordsManager  {
 				 }
 				 
 				 
-				 if(level.equals(nl)){
-					 found = true;
-					 if(score > record) {
-						 line = difficulty + ":" + score;
-					 }
-				 }
-				 
 				 list.add(line);
 				 lineNum++;
 			}
-			if(!found && score > 0) {
-				list.add(level.toString() + ":"+ score);
-			} 
 			
-		}catch(IOException ioe) {
-			throw new RecordException(ioe);
-		}catch(NumberFormatException nfe) {
-			throw new RecordException(nfe);
-		}
-		
-		try (BufferedWriter wr = new BufferedWriter((new FileWriter(file)));){	
-			for(int i =0; i < list.size();i++) {
-				wr.write(list.get(i));
-				wr.newLine();
-			}			
-		}catch(IOException ioe) {
-			throw new RecordException(ioe);
+			
+		}catch(IOException|NumberFormatException ex) {
+			throw new RecordException(ex);
 		}
 	}
 	
 	
 	
-	@Override
 	public int getRecord(Level level) throws RecordException{
-		try (Scanner s = new Scanner(new BufferedReader(new FileReader(file)))){
-			
-			boolean found = false;
-			
+		for(String line: list) {
+			int index = line.indexOf(":");
+			String difficulty = line.substring(0, index);
+			 int record = Integer.parseInt(line.substring(index+1));
+			 
+			 if(record < 0) {
+				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+			 }
+			 
+			 Level nl = Level.valueOfIgnoreCase(difficulty);
+			 if(nl == null) {
+				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+			 }
+			 
+			 if(level.equals(nl)) {
+				 return record;
+			 }
+		}
+		return 0;
 		
-			while (s.hasNextLine()) {
-			 	String line = s.nextLine();
-			 	int index = line.indexOf(":");
-			 
-			 	if (index == -1) {
-                    	throw new RecordException();
-                	}
-			 
-			 	String difficulty = line.substring(0, index);
-			 	int record = Integer.parseInt(line.substring(index+1));
-			 
-			 	if(level.equals(Level.valueOfIgnoreCase(difficulty))) {
-				 	found = true;
-				 	return record;
-			 	}
-			 	
-			}
-			return 0;
-		}catch(IOException ioe) {
-			throw new RecordException(ioe);
-		}catch(RecordException re) {
-			throw new RecordException(re);
-		}
-
 	}
-
-	@Override
-	public String showRecord(Level level) throws RecordException{
-		// TODO Auto-generated method stub
-		try {
-			int lvl = this.getRecord(level);
-			String result = Messages.RECORD.formatted(level.toString(), lvl);
-			return result;
-		}catch(RecordException re) {
-			throw re;
-		}
-	}
-	
-	
-	
 	
 }
 

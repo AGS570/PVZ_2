@@ -1,6 +1,6 @@
 package logic.gameobjects.factory;
 
-import java.io.IOException;
+import java.io.InvalidObjectException;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -24,7 +24,7 @@ public class ZombieFactory {
 		  );
 
 
-		  public static Zombie spawnZombie(String ZombieName, GameWorld game, Position position) throws IOException{
+		  public static Zombie spawnZombie(String ZombieName, GameWorld game, Position position) throws InvalidObjectException{
 			    if (ZombieName == null || game == null || position == null) {
 			        return null;
 			    }
@@ -50,7 +50,7 @@ public class ZombieFactory {
 			        	return new CommonZombie(game, position);
 			    }
 
-			    throw new IOException(Messages.INVALID_GAME_OBJECT);
+			    throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);
 			}
 
 		  public static List<Zombie> getAvailableZombies() {
@@ -75,7 +75,7 @@ public class ZombieFactory {
 			  
 			  }catch(NumberFormatException nfe) {
 				  throw new OPException(nfe);
-			  }catch(IOException ioe) {
+			  }catch(InvalidObjectException ioe) {
 				  throw new OPException(ioe);
 			  }
 			  

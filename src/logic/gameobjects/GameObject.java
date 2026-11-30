@@ -71,7 +71,7 @@ public abstract class GameObject implements GameItem {
     public abstract void onExit();
 
     public void checkHealth() {
-        if (this.health <= 0) {
+        if (this.health <= 0 && this.isAlive) {
         	this.health=0;
             this.death();
         }
@@ -110,26 +110,5 @@ public abstract class GameObject implements GameItem {
         return true;
     }
     
-    ///---------------------------------
-    // Exolosion --- MAL ----- CORREGIR
-    
-    /*
-    
-    public boolean explode(GameItem other) {
-    	if(other.isInExplosionRange(other)) other.receiveAttack(this, damage);
-		return isAlive;
-    }
-    
-    @Override
-    public boolean isInExplosionRange(GameItem other) {
-    	if(other.isInPosition(this.position.getleftPosition(position))) return true;
-		if(other.isInPosition(this.position.getAboveLeftPosition(position))) return true;
-		if(other.isInPosition(this.position.getAbovePosition(position))) return true;
-		if(other.isInPosition(this.position.getAboveRightPosition(position))) return true;
-		if(other.isInPosition(this.position.getleftPosition(position))) return true;
-		if(other.isInPosition(this.position.getBelowLeftPosition(position))) return true;
-		if(other.isInPosition(this.position.getRightPosition(position))) return true;
-		if(other.isInPosition(this.position.getBelowPosition(position))) return true;
-		return false;
-    }*/
+
 }
