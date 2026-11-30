@@ -63,7 +63,7 @@ public class FileRecordsManager implements RecordsManager  {
 				wr.write(newLine);
 				wr.newLine();
 			}
-			if(!found) {
+			if(!found && score != 0) {
 				String line = level.toString() + ":" + score;
 				wr.write(line);
 				wr.newLine();
