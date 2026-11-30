@@ -32,7 +32,7 @@ public class AddPlantCheatCommand extends Command{
 
 	@Override
 	public Command create(String[] commandWords) throws CommandParseException{
-		if (commandWords.length == 0 && commandWords.length < 4) {
+		if (commandWords.length == 0 || commandWords.length < 4) {
 		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 		  }
 		return new AddPlantCheatCommand(commandWords);	
