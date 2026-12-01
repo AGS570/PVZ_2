@@ -48,11 +48,10 @@ public class AddPlantCheatCommand extends Command{
 			  
 			  int r = Integer.parseInt(commandWords[2]);
 			  int c = Integer.parseInt(commandWords[3]);
-	
 			  Position p = new Position(r,c);
 			  p.validate();
 			  
-			  return new AddPlantCheatCommand(plantName,pos);	
+			  return new AddPlantCheatCommand(commandWords[1],pos);	
 		  }catch(NumberFormatException|InvalidPositionException nfe) {
 			  throw new CommandParseException(nfe);
 		  }

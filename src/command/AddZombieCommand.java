@@ -27,7 +27,7 @@ public class AddZombieCommand extends Command{
 		this.details = Messages.COMMAND_ADD_ZOMBIE_DETAILS;
 		this.help = Messages.COMMAND_ADD_ZOMBIE_HELP;
 		
-		this.zombieName = name;
+		this.zombieName = zombieName;
 		this.pos = Pos;
 	}
 
@@ -52,7 +52,7 @@ public class AddZombieCommand extends Command{
 			  Position p = new Position(r,c);
 			  p.validate();
 			  
-			  return new AddZombieCommand(zombieName,pos);	
+			  return new AddZombieCommand(commandWords[1],pos);	
 		  }catch(NumberFormatException|InvalidPositionException nfe) {
 			  throw new CommandParseException(nfe);
 		  }

@@ -34,7 +34,7 @@ public class PlantFactory {
 		  
 		  for(Plant o: AVAILABLE_PLANTS) {
 			  if(o.matchName(plantName)||o.matchSymbol(plantName)) {
-				  return new o(game,position);
+				  return new o.create(game,position);
 			  }
 		  }
 	  }

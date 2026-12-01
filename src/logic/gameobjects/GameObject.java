@@ -30,6 +30,11 @@ public abstract class GameObject implements GameItem {
         this.isAlive = true;
     }
 
+    /*
+    public static GameObject create(GameWorld game, Position position) {
+    	return new GameObject(game,position);
+    }
+    */
     @Override
     public boolean isInPosition(Position other) {
         return this.position != null
