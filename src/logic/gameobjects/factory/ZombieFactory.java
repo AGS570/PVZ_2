@@ -24,81 +24,77 @@ public class ZombieFactory {
 		  );
 
 
-		  public static Zombie spawnZombie(String ZombieName, GameWorld game, Position position) throws InvalidObjectException{
-			    if (ZombieName == null || game == null || position == null) {
-			        return null;
-			    }
+	public static Zombie spawnZombie(String ZombieName, GameWorld game, Position position)
+	        throws InvalidObjectException {
 
-			    switch (ZombieName.toLowerCase()) {
-			        case Messages.BUCKET_HEAD_ZOMBIE_NAME:
-			        case Messages.BUCKET_HEAD_ZOMBIE_SYMBOL:
-			        	
-			        	return new BucketHeadZombie(game, position);
+	    if (ZombieName == null || game == null || position == null) {
+	        return null;
+	    }
 
-			        case Messages.SPORTY_ZOMBIE_NAME:
-			        case Messages.SPORTY_ZOMBIE_SYMBOL:
-			        	
-			        	return new SportyZombie(game, position);
-			        
-			        case Messages.EXPLOSIVE_ZOMBIE_NAME:
-			        case Messages.EXPLOSIVE_ZOMBIE_SYMBOL:
-			        	
-			        	return new ExplosiveZombie(game, position);
-			        	
-			        case Messages.ZOMBIE_NAME:
-			        case Messages.ZOMBIE_SYMBOL:
-			        	return new CommonZombie(game, position);
-			    }
+	    if (ZombieName.equalsIgnoreCase(Messages.BUCKET_HEAD_ZOMBIE_NAME)
+	            || ZombieName.equalsIgnoreCase(Messages.BUCKET_HEAD_ZOMBIE_SYMBOL)) {
+	        return new BucketHeadZombie(game, position);
+	    }
 
-			    throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);
-			}
+	    if (ZombieName.equalsIgnoreCase(Messages.SPORTY_ZOMBIE_NAME)
+	            || ZombieName.equalsIgnoreCase(Messages.SPORTY_ZOMBIE_SYMBOL)) {
+	        return new SportyZombie(game, position);
+	    }
 
-		  public static List<Zombie> getAvailableZombies() {
-		    return Collections.unmodifiableList(AVAILABLE_ZOMBIES);
-		  }
+	    if (ZombieName.equalsIgnoreCase(Messages.EXPLOSIVE_ZOMBIE_NAME)
+	            || ZombieName.equalsIgnoreCase(Messages.EXPLOSIVE_ZOMBIE_SYMBOL)) {
+	        return new ExplosiveZombie(game, position);
+	    }
+
+	    if (ZombieName.equalsIgnoreCase(Messages.ZOMBIE_NAME)
+	            || ZombieName.equalsIgnoreCase(Messages.ZOMBIE_SYMBOL)) {
+	        return new CommonZombie(game, position);
+	    }
+
+	    throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);
+	}
+
+	public static List<Zombie> getAvailableZombies() {
+	    return Collections.unmodifiableList(AVAILABLE_ZOMBIES);
+	}
 		  // ...
 
 		  
 		  
-		  public Zombie parse(String zombieName,Position pos, GameWorld game) throws OPException{  
+	public Zombie parse(String zombieName,Position pos, GameWorld game) throws OPException{  
 			 
-			  try {
+		try {		  
 				  
-
-				  
-				  return spawnZombie(zombieName, game,pos);
+			return spawnZombie(zombieName, game,pos);
 			  
-			  }catch(NumberFormatException nfe) {
-				  throw new OPException(nfe);
-			  }catch(InvalidObjectException ioe) {
-				  throw new OPException(ioe);
-			  }
+		}catch(NumberFormatException nfe) {
+			throw new OPException(nfe);
+			}
+		catch(InvalidObjectException ioe) {
+			throw new OPException(ioe);
+			}
 			  
 			  
 			  //if (!p.inBoard() ) return null;
 	      	  //if(!game.isEmpty(p)) return null;
 			  
-			  
-				  
-		  }
+	}
 
-		  public String list() {
-			// TODO Auto-generated method stub
+	public String list() {
+		// TODO Auto-generated method stub
 			  
-			   StringBuilder result = new StringBuilder();
+		StringBuilder result = new StringBuilder();
 
-			   for(int i =0;i<AVAILABLE_ZOMBIES.size();i++) {
-				   Zombie p = AVAILABLE_ZOMBIES.get(i);
-				  // result.append(p.getNameAndShortcut());
-				   result.append(p.getDescription());
+		for(int i =0;i<AVAILABLE_ZOMBIES.size();i++) {
+			Zombie p = AVAILABLE_ZOMBIES.get(i);
+			// result.append(p.getNameAndShortcut());
+			result.append(p.getDescription());
 				   
-				   result.append(Messages.LINE_SEPARATOR);
-			   }
+			result.append(Messages.LINE_SEPARATOR);
+			}
 			   
 
-			   return result.toString();
+		return result.toString();
 					   
-		  }
-
-
+	}
 }

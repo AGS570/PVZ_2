@@ -52,7 +52,7 @@ public class AddZombieCommand extends Command{
 			  Position p = new Position(r,c);
 			  p.validate();
 			  
-			  return new AddZombieCommand(commandWords[1],pos);	
+			  return new AddZombieCommand(commandWords[1],p);	
 		  }catch(NumberFormatException|InvalidPositionException nfe) {
 			  throw new CommandParseException(nfe);
 		  }

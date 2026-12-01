@@ -32,7 +32,7 @@ public class CherryBomb extends Plant{
 	        this.description = Messages.CHERRY_BOMB_DESCRIPTION;
 	        this.icon = Messages.CHERRY_BOMB_ICON;
 	        this.nameAndShortcut = Messages.CHERRY_BOMB_NAME_SHORTCUT;
-	        this.cost = Utilidades.PEASHOOTER_COST;
+	        this.cost = Utilidades.CHERRY_BOMB_COST;
 	        this.symbol = Messages.CHERRY_BOMB_SYMBOL;
 	        
 	        this.damage = 10;

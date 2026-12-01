@@ -51,7 +51,7 @@ public class AddPlantCommand extends Command{
 			  Position p = new Position(r,c);
 			  p.validate();
 			  
-			  return new AddPlantCommand(commandWords[0],pos);
+			  return new AddPlantCommand(commandWords[1],p);
 		  }catch(NumberFormatException|InvalidPositionException nfe) {
 			  throw new CommandParseException(nfe);
 		  }

@@ -40,7 +40,7 @@ public class FileRecordsManager implements RecordsManager  {
 		
 		 File file = new File(this.file);
 
-		    if (file.exists() ) {
+		    if (!file.exists() ) {
 		        throw new RecordException(Messages.RECORD_FILE_NOT_FOUND.formatted(this.file));
 		    }
 			if ( !file.canWrite()) {
@@ -99,10 +99,10 @@ public class FileRecordsManager implements RecordsManager  {
 	@Override
 	public void loadRecord(String fileName) throws RecordException{
 		 File file = new File(this.file);
-		 if (file.exists() ) {
+		 if (!file.exists() ) {
 		        throw new RecordException(Messages.RECORD_FILE_NOT_FOUND.formatted(this.file));
 		    }
-			if ( !file.canWrite()) {
+			if ( !file.canRead()) {
 		        throw new RecordException(Messages.RECORD_FILE_NOT_READABLE.formatted(this.file));
 		    }
 		

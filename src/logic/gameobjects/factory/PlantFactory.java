@@ -39,41 +39,34 @@ public class PlantFactory {
 		  }
 	  }
 */	  
-	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws InvalidObjectException {
+	  public static Plant spawnPlant(String plantName, GameWorld game, Position position)
+		        throws InvalidObjectException {
+
 		    if (plantName == null || game == null || position == null) {
 		        return null;
 		    }
 
-		    switch (plantName.toLowerCase()) {
-		        case Messages.SUNFLOWER_NAME:
-		        case Messages.SUNFLOWER_SYMBOL:
-		        	
-		        	return new SunFlower(game, position);
-		            
-		            
+		    if (plantName.equalsIgnoreCase(Messages.SUNFLOWER_NAME)
+		            || plantName.equalsIgnoreCase(Messages.SUNFLOWER_SYMBOL)) {
+		        return new SunFlower(game, position);
+		    }
 
-		        case Messages.PEASHOOTER_NAME:
-		        case Messages.PEASHOOTER_SYMBOL:
-		        	
-		        	return new PeaShooter(game, position);
-		            
-		        case Messages.WALL_NUT_NAME:
-		        case Messages.WALL_NUT_SYMBOL:
-		        	
-		        	return new WallNut(game, position);
-		            
-		            
+		    if (plantName.equalsIgnoreCase(Messages.PEASHOOTER_NAME)
+		            || plantName.equalsIgnoreCase(Messages.PEASHOOTER_SYMBOL)) {
+		        return new PeaShooter(game, position);
+		    }
 
-		        case Messages.CHERRY_BOMB_NAME:
-		        case Messages.CHERRY_BOMB_SYMBOL:
-		        	
-		        	return new CherryBomb(game, position);
-		            
-		            
+		    if (plantName.equalsIgnoreCase(Messages.WALL_NUT_NAME)
+		            || plantName.equalsIgnoreCase(Messages.WALL_NUT_SYMBOL)) {
+		        return new WallNut(game, position);
+		    }
+
+		    if (plantName.equalsIgnoreCase(Messages.CHERRY_BOMB_NAME)
+		            || plantName.equalsIgnoreCase(Messages.CHERRY_BOMB_SYMBOL)) {
+		        return new CherryBomb(game, position);
 		    }
 
 		    throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);
-		    //return null;
 		}
 
 	  public static List<Plant> getAvailablePlants() {
