@@ -2,6 +2,7 @@ package logic.record;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.FileReader;
@@ -37,7 +38,14 @@ public class FileRecordsManager implements RecordsManager  {
 	@Override
 	public void saveRecord(Level level, int score) throws RecordException{
 		
-		
+		 File file = new File(this.file);
+
+		    if (file.exists() ) {
+		        throw new RecordException(Messages.RECORD_FILE_NOT_FOUND.formatted(this.file));
+		    }
+			if ( !file.canWrite()) {
+		        throw new RecordException(Messages.RECORD_FILE_NOT_WRITABLE.formatted(this.file));
+		    }
 		///-------------------------------------
 		try (BufferedWriter wr = new BufferedWriter((new FileWriter(file)));){	
 			String newLine;
@@ -90,6 +98,14 @@ public class FileRecordsManager implements RecordsManager  {
 
 	@Override
 	public void loadRecord(String fileName) throws RecordException{
+		 File file = new File(this.file);
+		 if (file.exists() ) {
+		        throw new RecordException(Messages.RECORD_FILE_NOT_FOUND.formatted(this.file));
+		    }
+			if ( !file.canWrite()) {
+		        throw new RecordException(Messages.RECORD_FILE_NOT_READABLE.formatted(this.file));
+		    }
+		
 		try (Scanner s = new Scanner(new BufferedReader(new FileReader(this.file)))) {	
 			
 			int lineNum =1;

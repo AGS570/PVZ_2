@@ -30,23 +30,23 @@ public class ZombieFactory {
 			    }
 
 			    switch (ZombieName.toLowerCase()) {
-			        case "BucketHead":
-			        case "bz":
+			        case Messages.BUCKET_HEAD_ZOMBIE_NAME:
+			        case Messages.BUCKET_HEAD_ZOMBIE_SYMBOL:
 			        	
 			        	return new BucketHeadZombie(game, position);
 
-			        case "sporty":
-			        case "sz":
+			        case Messages.SPORTY_ZOMBIE_NAME:
+			        case Messages.SPORTY_ZOMBIE_SYMBOL:
 			        	
 			        	return new SportyZombie(game, position);
 			        
-			        case "explosive":
-			        case "ez":
+			        case Messages.EXPLOSIVE_ZOMBIE_NAME:
+			        case Messages.EXPLOSIVE_ZOMBIE_SYMBOL:
 			        	
 			        	return new ExplosiveZombie(game, position);
 			        	
-			        case "zombie":
-			        case "z":
+			        case Messages.ZOMBIE_NAME:
+			        case Messages.ZOMBIE_SYMBOL:
 			        	return new CommonZombie(game, position);
 			    }
 
@@ -66,7 +66,7 @@ public class ZombieFactory {
 				  
 
 				  
-				  return spawnZombie(zombieName,pos, game);
+				  return spawnZombie(zombieName, game,pos);
 			  
 			  }catch(NumberFormatException nfe) {
 				  throw new OPException(nfe);

@@ -45,27 +45,27 @@ public class PlantFactory {
 		    }
 
 		    switch (plantName.toLowerCase()) {
-		        case "sunflower":
-		        case "s":
+		        case Messages.SUNFLOWER_NAME:
+		        case Messages.SUNFLOWER_SYMBOL:
 		        	
 		        	return new SunFlower(game, position);
 		            
 		            
 
-		        case "peashooter":
-		        case "p":
+		        case Messages.PEASHOOTER_NAME:
+		        case Messages.PEASHOOTER_SYMBOL:
 		        	
 		        	return new PeaShooter(game, position);
 		            
-		        case "wallnut":
-		        case "wn":
+		        case Messages.WALL_NUT_NAME:
+		        case Messages.WALL_NUT_SYMBOL:
 		        	
 		        	return new WallNut(game, position);
 		            
 		            
 
-		        case "cherrybomb":
-		        case "c":
+		        case Messages.CHERRY_BOMB_NAME:
+		        case Messages.CHERRY_BOMB_SYMBOL:
 		        	
 		        	return new CherryBomb(game, position);
 		            
@@ -88,10 +88,8 @@ public class PlantFactory {
 			  
 			  return spawnPlant(plantName, game, pos);
 		  
-		  }catch(NumberFormatException nfe) {
-			  throw new OPException(nfe);
-		  }catch(InvalidObjectException ioe) {
-			  throw new OPException(ioe);
+		  }catch(NumberFormatException|InvalidObjectException ex) {
+			  throw new OPException(ex);
 		  }
 		  
 	  }
