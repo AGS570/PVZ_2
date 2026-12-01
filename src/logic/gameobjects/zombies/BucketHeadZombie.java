@@ -14,8 +14,9 @@ public class BucketHeadZombie extends Zombie{
 		
 		this.name = Messages.BUCKET_HEAD_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
-		this.icon = Messages.BUCKET_HEAD_ZOMBIE_SYMBOL;
+		this.icon = Messages.BUCKET_HEAD_ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.BUCKET_HEAD_ZOMBIE_SYMBOL;
 	}
 
 	public BucketHeadZombie() {
@@ -25,8 +26,9 @@ public class BucketHeadZombie extends Zombie{
 		this.fr = 4;
 		this.name = Messages.BUCKET_HEAD_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
-		this.icon = Messages.BUCKET_HEAD_ZOMBIE_SYMBOL;
+		this.icon = Messages.BUCKET_HEAD_ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.BUCKET_HEAD_ZOMBIE_SYMBOL;
 	}
 
 }

@@ -2,6 +2,9 @@ package logic;
 
 import java.util.ArrayList;
 
+import Exceptions.InvalidPositionException;
+import view.Messages;
+
 public class Position {
 
 	private int row;
@@ -10,6 +13,20 @@ public class Position {
 		// TODO Auto-generated constructor stub
 		this.row = row;
 		this.col= col;
+	}
+	
+	/*public static Position create(int r, int c) throws InvalidPositionException{
+		Position p = new Position(r,c);
+		if(!p.isValid()) {
+			throw new InvalidPositionException(Messages.INVALID_POSITION);
+		}
+		return p;
+	}*/
+	
+	public void validate()throws InvalidPositionException {
+		if(!this.isValid()) {
+			throw new InvalidPositionException(Messages.INVALID_POSITION);
+		}
 	}
 	
 	public String toString() {

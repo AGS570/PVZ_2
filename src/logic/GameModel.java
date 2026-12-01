@@ -9,9 +9,9 @@ import logic.gameobjects.zombies.Zombie;
 public interface GameModel {
 	public void reset();
 	public void help();
-	public String addPlant(String[] commandWords) throws AOException;
-	public String addZombie(String[] zombieWords)throws AOException;
-	public String addPlantCheat(String[] plantWords)throws AOException;
+	public String addPlant(String PlantName, Position Pos) throws AOException;
+	public String addZombie(String zombieName, Position Pos)throws AOException;
+	public String addPlantCheat(String PlantName, Position Pos)throws AOException;
 	public void quit();
 	public void finishGame(boolean b);
 	public boolean hasGameFinished();

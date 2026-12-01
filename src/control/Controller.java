@@ -5,6 +5,7 @@ package control;
 import Exceptions.GameException;
 import Exceptions.RecordException;
 import command.Command;
+import command.CommandFactory;
 import logic.GameModel;
 import logic.GameStatus;
 import logic.GameWorld;
@@ -48,7 +49,7 @@ public class Controller {
 			try {
 				
 			    String[] words = view.getPrompt();
-			    Command command = Command.parse(words);
+			    Command command = CommandFactory.parse(words);
 			    if (command != null) {
 			        // 3-4. Game Action & Update. Draw if required
 			        command.execute(game, view);

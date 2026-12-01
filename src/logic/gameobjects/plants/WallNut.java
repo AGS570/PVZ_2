@@ -12,19 +12,21 @@ public class WallNut extends Plant{
 		this.health = 10;
 		this.name = Messages.WALL_NUT_NAME;
 		this.description = Messages.WALL_NUT_DESCRIPTION;
-		this.icon = Messages.WALL_NUT_SYMBOL;
+		this.icon = Messages.WALL_NUT_ICON;
 		this.nameAndShortcut = Messages.WALL_NUT_NAME_SHORTCUT;
 		this.cost = Utilidades.WALL_NUT_COST;
+		this.symbol = Messages.WALL_NUT_SYMBOL;
 	}
 
 	 public WallNut() {
 	        super();
 	        this.health = 8;
-	        this.name = Messages.WALL_NUT_NAME;
-	        this.description = Messages.WALL_NUT_DESCRIPTION;
-	        this.icon = Messages.WALL_NUT_SYMBOL;
-	        this.nameAndShortcut = Messages.WALL_NUT_NAME_SHORTCUT;
-	        this.cost = Utilidades.PEASHOOTER_COST;
+	        his.name = Messages.WALL_NUT_NAME;
+			this.description = Messages.WALL_NUT_DESCRIPTION;
+			this.icon = Messages.WALL_NUT_ICON;
+			this.nameAndShortcut = Messages.WALL_NUT_NAME_SHORTCUT;
+			this.cost = Utilidades.WALL_NUT_COST;
+			this.symbol = Messages.WALL_NUT_SYMBOL;
 	    }
 
 	    @Override

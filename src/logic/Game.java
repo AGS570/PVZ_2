@@ -115,11 +115,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  ///----------------------------------
 	  //Preguntatr
 	  @Override
-	  public String addPlant(String[] commandWords) throws AOException{
+	  public String addPlant(String PlantName, Position Pos) throws AOException{
 
 		  try { 
 			  
-			  Plant p= this.plantFactory.parse(commandWords, this);
+			  Plant p= this.plantFactory.parse(PlantName,Pos,this);
 		  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
@@ -147,9 +147,9 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  }
 	  
 	  @Override
-	  public String addPlantCheat(String[] plantWords) throws AOException{
+	  public String addPlantCheat(String PlantName, Position Pos) throws AOException{
 		  try { 
-			  Plant p = this.plantFactory.parse(plantWords, this);
+			  Plant p = this.plantFactory.parse(PlantName, Pos,this);
 			  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
@@ -171,12 +171,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  }
 	  
 	  @Override
-	  public String addZombie(String[] zombieWords)  throws AOException{
+	  public String addZombie(String zombieName, Position Pos)  throws AOException{
 		 
 		  
 		  
 		  try { 
-			  Zombie p = this.zombieFactory.parse(zombieWords, this);
+			  Zombie p = this.zombieFactory.parse(zombieName, Pos,this);
 			  
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());

@@ -3,13 +3,16 @@ package command;
 import Exceptions.AOException;
 import Exceptions.CommandExecuteException;
 import Exceptions.CommandParseException;
+import Exceptions.InvalidPositionException;
 import logic.GameModel;
+import logic.Position;
 import view.GameView;
 import view.Messages;
 
 public class AddPlantCommand extends Command{
 
-	String[] plantWords;
+	private String plantName;
+	private Position pos;
 	public AddPlantCommand() {
 		this.name = Messages.COMMAND_ADD_PLANT_NAME;
 		this.shortcut = Messages.COMMAND_ADD_PLANT_SHORTCUT;
@@ -17,12 +20,13 @@ public class AddPlantCommand extends Command{
 		this.help = Messages.COMMAND_ADD_PLANT_HELP;
 	}
 	
-	public AddPlantCommand(String[] commandWords) {
+	public AddPlantCommand(String PlantName, Position Pos) {
 		this.name = Messages.COMMAND_ADD_PLANT_NAME;
 		this.shortcut = Messages.COMMAND_ADD_PLANT_SHORTCUT;
 		this.details = Messages.COMMAND_ADD_PLANT_DETAILS;
 		this.help = Messages.COMMAND_ADD_PLANT_HELP;
-		this.plantWords = commandWords;
+		this.plantName = PlantName;
+		this.pos = Pos;
 	}
 
 	@Override
@@ -34,17 +38,30 @@ public class AddPlantCommand extends Command{
 	@Override
 	public Command create(String[] commandWords) throws CommandParseException{
 		// TODO Auto-generated method stub
-		if (commandWords.length == 0 || commandWords.length < 4) {
+		if(commandWords.length == 0 || commandWords == null)throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
+		if ( commandWords.length < 4) {
 		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 		  }
-		return new AddPlantCommand(commandWords);
+
+		try {
+			  
+			  int r = Integer.parseInt(commandWords[2]);
+			  int c = Integer.parseInt(commandWords[3]);
+	
+			  Position p = new Position(r,c);
+			  p.validate();
+			  
+			  return new AddPlantCommand(plantName,pos);
+		  }catch(NumberFormatException|InvalidPositionException nfe) {
+			  throw new CommandParseException(nfe);
+		  }
 	}
 
 	@Override
 	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 		// TODO Auto-generated method stub
 		try {	
-			String r = game.addPlant(this.plantWords);
+			String r = game.addPlant(plantName,pos);
 			if(!r.equalsIgnoreCase("ok"))view.showError(r);
 		}catch(AOException aoe) {
 			throw new CommandExecuteException(aoe);

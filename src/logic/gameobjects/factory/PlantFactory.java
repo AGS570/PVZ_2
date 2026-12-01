@@ -25,7 +25,20 @@ public class PlantFactory {
 	      new CherryBomb()
 	  );
 
-
+/*
+	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws InvalidObjectException {
+		  if (plantName == null || game == null || position == null) {
+		        return null;
+		    }
+		  
+		  
+		  for(Plant o: AVAILABLE_PLANTS) {
+			  if(o.matchName(plantName)||o.matchSymbol(plantName)) {
+				  return new o(game,position);
+			  }
+		  }
+	  }
+*/	  
 	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws InvalidObjectException {
 		    if (plantName == null || game == null || position == null) {
 		        return null;
@@ -70,18 +83,10 @@ public class PlantFactory {
 
 	  
 	  
-	  public Plant parse(String[] commandWords, GameWorld game) throws OPException {
-		  if(commandWords == null || commandWords.length < 4) throw new OPException(Messages.COMMAND_PARAMETERS_MISSING);
-		  
-			 
-		  try {
+	  public Plant parse(String plantName, Position pos,GameWorld game) throws OPException {
+		  	  try {
 			  
-			  int r = Integer.parseInt(commandWords[2]);
-			  int c = Integer.parseInt(commandWords[3]);
-	
-			  Position p = new Position(r,c);
-			  
-			  return spawnPlant(commandWords[1], game, p);
+			  return spawnPlant(plantName, game, pos);
 		  
 		  }catch(NumberFormatException nfe) {
 			  throw new OPException(nfe);

@@ -11,19 +11,6 @@ import view.Messages;
 
 public abstract class Command {
 
-	protected static final List<Command> AVAILABLE_COMMANDS = Arrays.asList(
-	      new AddPlantCommand(),
-	      new AddZombieCommand(),
-	      new AddPlantCheatCommand(),
-	      new ListPlantsCommand(),
-	      new ListZombiesCommand(),
-	      new ResetCommand(),
-	      new HelpCommand(),
-	      new ExitCommand(),
-	      new UpdateCommand(),
-	      new CatchCommand(),
-	      new ShowRecordCommand()
-	 );
 	  
 	  //...
 	protected String name = "";
@@ -33,27 +20,16 @@ public abstract class Command {
 	  //...
 
 	
-	public static Command parse(String[] commandWords) throws CommandParseException {
-			
-		if (commandWords.length == 0) throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
-		  for( Command command : AVAILABLE_COMMANDS)
-			  if (command.matchCommand(commandWords[0])) {
-				  try {
-					  return command.create(commandWords);
-				  }catch(CommandParseException cpe) {
-					  throw new CommandParseException("PARSE ERROR: "+ cpe.getMessage(),cpe);
-				  }
-			  }
-		throw new CommandParseException(Messages.UNKNOWN_COMMAND);
-	  }
+	
 
 	  public abstract boolean matchCommand(String s);
 
 	  public Command create(String[] commandWords) throws CommandParseException{
 			// TODO Auto-generated method stubwww
+		  	if(commandWords.length == 0 || commandWords == null)throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 			if (commandWords.length != 1) {
 			    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
-			  }
+			}
 			return this;
 			
 		}

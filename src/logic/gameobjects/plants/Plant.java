@@ -96,4 +96,10 @@ public boolean receiveZombieDamage(int damage,DeathCause dc) {
 	this.checkHealth();
 	return true;
 }
+
+
+public String getName() {
+	// TODO Auto-generated method stub
+	return this.name;
+}
 }

@@ -60,18 +60,13 @@ public class ZombieFactory {
 
 		  
 		  
-		  public Zombie parse(String[] commandWords, GameWorld game) throws OPException{
-			  if(commandWords == null || commandWords.length < 4) throw new OPException(Messages.COMMAND_PARAMETERS_MISSING);
-			  
+		  public Zombie parse(String zombieName,Position pos, GameWorld game) throws OPException{  
 			 
 			  try {
 				  
-				  int r = Integer.parseInt(commandWords[2]);
-				  int c = Integer.parseInt(commandWords[3]);
-		
-				  Position p = new Position(r,c);
+
 				  
-				  return spawnZombie(commandWords[1], game, p);
+				  return spawnZombie(zombieName,pos, game);
 			  
 			  }catch(NumberFormatException nfe) {
 				  throw new OPException(nfe);

@@ -17,6 +17,8 @@ public abstract class GameObject implements GameItem {
     protected String nameAndShortcut = "";
     protected String description = "";
     protected String icon = "";
+    protected String symbol = "";
+ 
 
     protected GameObject(GameWorld game, Position position) {
         this.game = game;
@@ -53,7 +55,7 @@ public abstract class GameObject implements GameItem {
     }
     
     public String getSymbol() {
-    	return this.icon;
+    	return this.symbol;
     }
 
     public String getNameAndShortcut() {
@@ -110,5 +112,12 @@ public abstract class GameObject implements GameItem {
         return true;
     }
     
+    public boolean matchName(String st) {
+    	return this.name.equals(st);
+    }
+    
+    public boolean matchSymbol(String st) {
+    	return this.symbol.equals(st);
+    }
 
 }

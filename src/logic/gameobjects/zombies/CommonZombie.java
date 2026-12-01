@@ -14,6 +14,7 @@ public class CommonZombie extends Zombie{
 		this.description = Messages.ZOMBIE_DESCRIPTION;
 		this.icon = Messages.ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.ZOMBIE_SYMBOL;
 	}
 	
 	public CommonZombie() {
@@ -25,5 +26,6 @@ public class CommonZombie extends Zombie{
 		this.description = Messages.ZOMBIE_DESCRIPTION;
 		this.icon = Messages.ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.ZOMBIE_SYMBOL;
 	}
 }

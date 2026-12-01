@@ -21,6 +21,7 @@ public class SunFlower extends Plant{
 		this.icon = Messages.SUNFLOWER_ICON;
 		this.nameAndShortcut = Messages.SUNFLOWER_NAME_AND_SHORTCUT;
 		this.cost = Utilidades.SUNFLOWER_COST;
+		this.symbol = Messages.SUNFLOWER_SYMBOL;
 	}
 	
 	public SunFlower() {
@@ -30,6 +31,7 @@ public class SunFlower extends Plant{
 	    this.name = Messages.SUNFLOWER_NAME;
 	    this.description = Messages.SUNFLOWER_DESCRIPTION;
 	    this.icon = Messages.SUNFLOWER_ICON;
+	    this.symbol = Messages.SUNFLOWER_SYMBOL;
 	    this.nameAndShortcut = Messages.SUNFLOWER_NAME_AND_SHORTCUT;
 	    this.cost = Utilidades.SUNFLOWER_COST;
 	}

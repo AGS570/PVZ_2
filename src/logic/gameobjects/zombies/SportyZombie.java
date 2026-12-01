@@ -13,8 +13,9 @@ public class SportyZombie extends Zombie{
 		this.fr = 1;
 		this.name = Messages.SPORTY_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
-		this.icon = Messages.SPORTY_ZOMBIE_SYMBOL;
+		this.icon = Messages.SPORTY_ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.SPORTY_ZOMBIE_SYMBOL;
 	}
 	
 	public SportyZombie() {
@@ -24,8 +25,9 @@ public class SportyZombie extends Zombie{
 		this.fr = 1;
 		this.name = Messages.SPORTY_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
-		this.icon = Messages.SPORTY_ZOMBIE_SYMBOL;
+		this.icon = Messages.SPORTY_ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.SPORTY_ZOMBIE_SYMBOL;
 	}
 
 	@Override

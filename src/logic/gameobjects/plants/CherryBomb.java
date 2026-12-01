@@ -17,9 +17,10 @@ public class CherryBomb extends Plant{
 		this.health = 3;
 		this.name = Messages.CHERRY_BOMB_NAME;
 		this.description = Messages.CHERRY_BOMB_DESCRIPTION;
-		this.icon = Messages.CHERRY_BOMB_SYMBOL;
+		this.icon = Messages.CHERRY_BOMB_ICON;
 		this.nameAndShortcut = Messages.CHERRY_BOMB_NAME_SHORTCUT;
 		this.cost = Utilidades.CHERRY_BOMB_COST;
+		this.symbol = Messages.CHERRY_BOMB_SYMBOL;
 		this.timer = 2;
 		this.damage =10;
 	}
@@ -29,9 +30,11 @@ public class CherryBomb extends Plant{
 	        this.health = 2;
 	        this.name = Messages.CHERRY_BOMB_NAME;
 	        this.description = Messages.CHERRY_BOMB_DESCRIPTION;
-	        this.icon = Messages.CHERRY_BOMB_SYMBOL;
+	        this.icon = Messages.CHERRY_BOMB_ICON;
 	        this.nameAndShortcut = Messages.CHERRY_BOMB_NAME_SHORTCUT;
 	        this.cost = Utilidades.PEASHOOTER_COST;
+	        this.symbol = Messages.CHERRY_BOMB_SYMBOL;
+	        
 	        this.damage = 10;
 	    }
 

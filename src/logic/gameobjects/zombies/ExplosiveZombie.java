@@ -13,9 +13,9 @@ public class ExplosiveZombie extends Zombie{
 
 		this.name = Messages.EXPLOSIVE_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
-		this.icon = Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
+		this.icon = Messages.EXPLOSIVE_ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
-		
+		this.symbol = Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
 		this.exDamage = 3;
 	}
 
@@ -24,8 +24,9 @@ public class ExplosiveZombie extends Zombie{
 		super();
 		this.name = Messages.EXPLOSIVE_ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
-		this.icon = Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
+		this.icon = Messages.EXPLOSIVE_ZOMBIE_ICON;
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
+		this.symbol = Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
 	}
 
 	@Override
