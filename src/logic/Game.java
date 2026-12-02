@@ -124,11 +124,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
 			  }
-			  /*if(p != null) {
-				  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-					  throw new InvalidPositionException(Messages.INVALID_POSITION);
-				  }
-			  }*/
 		  
 			  if(canAfford(p.getCost())) {
 				  this.ObjectContainer.addObject(p);

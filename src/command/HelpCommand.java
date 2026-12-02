@@ -25,19 +25,6 @@ public class HelpCommand extends Command {
 		this.help =  Messages.COMMAND_HELP_HELP;
 	  }
 	  
-	  protected static final List<Command> AVAILABLE_COMMANDS = Arrays.asList(
-		      new AddPlantCommand(),
-		      new AddZombieCommand(),
-		      new AddPlantCheatCommand(),
-		      new ListPlantsCommand(),
-		      new ListZombiesCommand(),
-		      new ResetCommand(),
-		      new HelpCommand(),
-		      new ExitCommand(),
-		      new UpdateCommand(),
-		      new CatchCommand(),
-		      new ShowRecordCommand()
-		 );
 
 	@Override
 	public boolean matchCommand(String s) {
@@ -54,7 +41,7 @@ public class HelpCommand extends Command {
 
 	    StringBuilder result = new StringBuilder();
 
-	    for (Command command : AVAILABLE_COMMANDS) {
+	    for (Command command : CommandFactory.AVAILABLE_COMMANDS) {
 	        result.append(command.getDetails())
 	              .append(": ")
 	              .append(command.getHelp())

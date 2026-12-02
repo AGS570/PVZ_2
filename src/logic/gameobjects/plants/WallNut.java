@@ -20,7 +20,7 @@ public class WallNut extends Plant{
 
 	 public WallNut() {
 	        super();
-	        this.health = 8;
+	        this.health = 10;
 	        this.name = Messages.WALL_NUT_NAME;
 			this.description = Messages.WALL_NUT_DESCRIPTION;
 			this.icon = Messages.WALL_NUT_ICON;

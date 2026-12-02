@@ -25,25 +25,12 @@ public class PlantFactory {
 	      new CherryBomb()
 	  );
 
-/*
-	  public static Plant spawnPlant(String plantName, GameWorld game, Position position) throws InvalidObjectException {
-		  if (plantName == null || game == null || position == null) {
-		        return null;
-		    }
-		  
-		  
-		  for(Plant o: AVAILABLE_PLANTS) {
-			  if(o.matchName(plantName)||o.matchSymbol(plantName)) {
-				  return new o.create(game,position);
-			  }
-		  }
-	  }
-*/	  
+  
 	  public static Plant spawnPlant(String plantName, GameWorld game, Position position)
 		        throws InvalidObjectException {
 
 		    if (plantName == null || game == null || position == null) {
-		        return null;
+		    	throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);	
 		    }
 
 		    if (plantName.equalsIgnoreCase(Messages.SUNFLOWER_NAME)

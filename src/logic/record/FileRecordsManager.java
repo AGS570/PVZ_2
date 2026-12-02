@@ -114,7 +114,7 @@ public class FileRecordsManager implements RecordsManager  {
 				 int index = line.indexOf(":");
 				 
 				 if (index == -1  ||index != line.lastIndexOf(":")) {
-	                    throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,lineNum));
+	                    throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,line));
 	             }
 				 
 				 String difficulty = line.substring(0, index);
@@ -124,15 +124,15 @@ public class FileRecordsManager implements RecordsManager  {
 					 
 						record = Integer.parseInt(line.substring(index+1));
 				 }catch(NumberFormatException ex) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file,lineNum)+" " + ex.getMessage(),ex);
+					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file,line)+" " + ex.getMessage(),ex);
 				 }
 				 if(record < 0) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,lineNum));
+					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,line));
 				 }
 				 
 				 Level nl = Level.valueOfIgnoreCase(difficulty);
 				 if(nl == null) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,lineNum));
+					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,line));
 				 }
 				 
 				 
@@ -155,12 +155,12 @@ public class FileRecordsManager implements RecordsManager  {
 			 int record = Integer.parseInt(line.substring(index+1));
 			 
 			 if(record < 0) {
-				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(this.file, line));
 			 }
 			 
 			 Level nl = Level.valueOfIgnoreCase(difficulty);
 			 if(nl == null) {
-				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED + " ");
+				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(this.file, line));
 			 }
 			 
 			 if(level.equals(nl)) {

@@ -28,7 +28,7 @@ public class ZombieFactory {
 	        throws InvalidObjectException {
 
 	    if (ZombieName == null || game == null || position == null) {
-	        return null;
+	    	throw new InvalidObjectException(Messages.INVALID_GAME_OBJECT);
 	    }
 
 	    if (ZombieName.equalsIgnoreCase(Messages.BUCKET_HEAD_ZOMBIE_NAME)
@@ -61,23 +61,13 @@ public class ZombieFactory {
 
 		  
 		  
-	public Zombie parse(String zombieName,Position pos, GameWorld game) throws OPException{  
-			 
-		try {		  
-				  
-			return spawnZombie(zombieName, game,pos);
-			  
-		}catch(NumberFormatException nfe) {
-			throw new OPException(nfe);
-			}
-		catch(InvalidObjectException ioe) {
-			throw new OPException(ioe);
-			}
-			  
-			  
-			  //if (!p.inBoard() ) return null;
-	      	  //if(!game.isEmpty(p)) return null;
-			  
+	public Zombie parse(String zombieName, Position pos, GameWorld game)
+	        throws OPException {
+	    try {
+	        return spawnZombie(zombieName, game, pos);
+	    } catch (InvalidObjectException ex) {
+	        throw new OPException(ex);
+	    }
 	}
 
 	public String list() {

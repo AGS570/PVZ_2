@@ -26,7 +26,7 @@ public abstract class Command {
 
 	  public Command create(String[] commandWords) throws CommandParseException{
 			// TODO Auto-generated method stubwww
-		  	if(commandWords.length == 0 || commandWords == null)throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
+		  	if( commandWords == null || commandWords.length == 0 )throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 			if (commandWords.length != 1) {
 			    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 			}
