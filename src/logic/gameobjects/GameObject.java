@@ -99,11 +99,11 @@ public abstract class GameObject implements GameItem {
     	return true;
     }
     
-    public boolean receiveZombieDamage(int damage, DeathCause dc) {
+    public boolean receiveZombieExplosionDamage(int damage) {
     	return false;
     }
     
-    public boolean receivePlantDamage(int damage, DeathCause dc) {
+    public boolean receivePlantExplosionDamage(int damage) {
     	return false;
     }
     

@@ -15,30 +15,13 @@ public class GameObjectContainer {
 	  public GameObjectContainer() {
 	    gameObjects = new ArrayList<>();
 	  }
-	  /*
-	  public void update() {
-		// TODO Auto-generated method stub
-		for(GameObject go: gameObjects) {
-			go.update();
-		}
-	  }
-	  */
+
 	  public void update() {
 		    for (GameObject go : new ArrayList<>(gameObjects)) {
 		        go.update();
 		    }
 		}
-	  /*private void clean() {
-		// TODO Auto-generated method stub
-		  for(GameObject go: gameObjects) {
-			  
-				if(!go.isAlive()) {
-					this.gameObjects.remove(go);
-				}
-			}
-	  }*/
-	  
-	  
+
 	 public boolean clean() {
 		  boolean res = false;
 		    for (int i = 0; i < gameObjects.size(); i++) {
@@ -94,17 +77,17 @@ public class GameObjectContainer {
 		}
 	}
 	  
-	  public void receivePlantDamage(Position nPos, int damage, DeathCause dc) {
+	  public void receivePlantExplosionDamage(Position nPos, int damage) {
 			// TODO Auto-generated method stub
 			for(GameObject o: this.gameObjects) {
-				if(o.isInPosition(nPos))o.receivePlantDamage(damage, dc);
+				if(o.isInPosition(nPos))o.receivePlantExplosionDamage(damage);
 			}
 		}
 	  
-	  public void receiveZombieDamage(Position nPos, int damage, DeathCause dc) {
+	  public void receiveZombieExplosionDamage(Position nPos, int damage) {
 			// TODO Auto-generated method stub
 			for(GameObject o: this.gameObjects) {
-				if(o.isInPosition(nPos))o.receiveZombieDamage(damage, dc);
+				if(o.isInPosition(nPos))o.receiveZombieExplosionDamage(damage);
 			}
 		}
 	  public boolean catchSuns(Position nPos) {

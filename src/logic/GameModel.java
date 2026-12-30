@@ -16,12 +16,10 @@ public interface GameModel {
 	public void finishGame(boolean b);
 	public boolean hasGameFinished();
 	public boolean playerQuits();
-	public String listPlants();
 	public boolean playerWins();
 	public void update();
 	void zombieDied();
 	void ZombiesWin();
-	public String listZombies();
 	public void reset(String level, long seed);
 	public String showRecord() throws RecordException;
 	public void saveRecord() throws RecordException;

@@ -147,13 +147,13 @@ public abstract class Zombie extends GameObject{
 	}
 
 	@Override
-	public boolean receivePlantDamage(int damage, DeathCause dc) {
+	public boolean receivePlantExplosionDamage(int damage) {
 		if (!this.isAlive || damage <= 0) {
             return false;
         }
 		this.health -= damage;
     	this.checkHealth();
-    	if(!this.isAlive)this.game.AddPoints(dc);
+    	if(!this.isAlive)this.game.AddPoints(DeathCause.EXPLOSION);
     	return true;
     }
 	

@@ -372,12 +372,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 		@Override
 		public void ReceivePlantDamage(Position nPos, int damage, DeathCause dc) {
-			this.ObjectContainer.receivePlantDamage(nPos, damage, dc);
+			this.ObjectContainer.receivePlantExplosionDamage(nPos, damage);
 		}
 
 		@Override
 		public void ReceiveZombieDamage(Position nPos, int damage, DeathCause dc) {
-			this.ObjectContainer.receiveZombieDamage(nPos, damage,dc);
+			this.ObjectContainer.receiveZombieExplosionDamage(nPos, damage);
 		}
 
 		
@@ -454,6 +454,10 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			// TODO Auto-generated method stub
 			this.recordsManager.loadRecord("");
 		}
+
+
+
+		
 
 		
 		

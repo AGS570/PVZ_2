@@ -91,7 +91,7 @@ public boolean receiveAttack(PeaShooter obj, int damage) {
 }
 
 @Override
-public boolean receiveZombieDamage(int damage,DeathCause dc) {
+public boolean receiveZombieExplosionDamage(int damage) {
 	this.health -= damage;
 	this.checkHealth();
 	return true;
