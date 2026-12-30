@@ -29,7 +29,7 @@ public class FileRecordsManager implements RecordsManager  {
 	}
 	
 	public FileRecordsManager() {
-		this.file = "src/record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
+		this.file = "record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
 		list = new ArrayList<Record>();
 	}
 	
