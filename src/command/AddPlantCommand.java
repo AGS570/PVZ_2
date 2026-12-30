@@ -45,26 +45,21 @@ public class AddPlantCommand extends Command{
 
 		try {
 			  
-			  int r = Integer.parseInt(commandWords[2]);
-			  int c = Integer.parseInt(commandWords[3]);
-	
-			  Position p = new Position(r,c);
-			  p.validate();
-			  
-			  return new AddPlantCommand(commandWords[1],p);
+			Position p = Position.create(commandWords[2], commandWords[3]);
+			return new AddPlantCommand(commandWords[1], p);
+			
 		  }catch(NumberFormatException|InvalidPositionException nfe) {
 			  throw new CommandParseException(nfe);
 		  }
 	}
 
 	@Override
-	public void execute(GameModel game, GameView view) throws CommandExecuteException{
-		// TODO Auto-generated method stub
-		try {	
-			String r = game.addPlant(plantName,pos);
-			if(!r.equalsIgnoreCase("ok"))view.showError(r);
-		}catch(AOException aoe) {
-			throw new CommandExecuteException(aoe);
-		}
+	public void execute(GameModel game, GameView view) throws CommandExecuteException {
+	    try {
+	    	game.addPlant(plantName, pos);
+	        game.update();
+	    } catch (AOException aoe) {
+	        throw new CommandExecuteException(aoe);
+	    }
 	}
 }

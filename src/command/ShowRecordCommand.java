@@ -41,10 +41,7 @@ public class ShowRecordCommand extends Command{
 				throw new CommandExecuteException(aoe);
 			}
 	}
-	@Override
-	public boolean isCycleCommand() {
-	    return false;
-	}
+	
 	
 
 }

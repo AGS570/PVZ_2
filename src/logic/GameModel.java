@@ -9,9 +9,9 @@ import logic.gameobjects.zombies.Zombie;
 public interface GameModel {
 	public void reset();
 	public void help();
-	public String addPlant(String PlantName, Position Pos) throws AOException;
-	public String addZombie(String zombieName, Position Pos)throws AOException;
-	public String addPlantCheat(String PlantName, Position Pos)throws AOException;
+	public void addPlant(String PlantName, Position Pos) throws AOException;
+	public void addZombie(String zombieName, Position Pos)throws AOException;
+	public void addPlantCheat(String PlantName, Position Pos)throws AOException;
 	public void quit();
 	public void finishGame(boolean b);
 	public boolean hasGameFinished();
@@ -23,9 +23,9 @@ public interface GameModel {
 	void ZombiesWin();
 	public String listZombies();
 	public void reset(String level, long seed);
-	public String catchSun(int r, int c) throws NotCatchablePositionException;
 	public String showRecord() throws RecordException;
 	public void saveRecord() throws RecordException;
 	public void loadRecords() throws RecordException;
+	public void catchSun(Position pos) throws NotCatchablePositionException;
 	
 }

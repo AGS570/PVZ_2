@@ -47,9 +47,7 @@ public abstract class GameObject implements GameItem {
                 && this.position.isInRow(other);
     }
 
-    public Position getPosition() {
-        return this.position;
-    }
+    
 
     public String getIcon() {
         return this.icon.formatted(this.health);

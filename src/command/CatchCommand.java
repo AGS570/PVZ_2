@@ -6,23 +6,24 @@ import Exceptions.NotCatchablePositionException;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
+import logic.Position;
 
 public class CatchCommand extends Command{
 
-	private String[] commandWords;
+	private Position pos;
 	public CatchCommand() {
 		this.name = Messages.COMMAND_CATCH_NAME;
 		this.shortcut = Messages.COMMAND_CATCH_SHORTCUT;
 		this.details = Messages.COMMAND_CATCH_DETAILS;
 		this.help = Messages.COMMAND_CATCH_HELP;
 	}
-	public CatchCommand(String[] commandWords) {
+	public CatchCommand(Position pos) {
 		// TODO Auto-generated constructor stub
 		this.name = Messages.COMMAND_CATCH_NAME;
 		this.shortcut = Messages.COMMAND_CATCH_SHORTCUT;
 		this.details = Messages.COMMAND_CATCH_DETAILS;
 		this.help = Messages.COMMAND_CATCH_HELP;
-		this.commandWords = commandWords;
+		this.pos = pos;
 	}
 	@Override
 	public boolean matchCommand(String s) {
@@ -34,27 +35,23 @@ public class CatchCommand extends Command{
 		if (commandWords.length == 0 || commandWords.length < 3) {
 		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 		  }
-		return new CatchCommand(commandWords);	
+		try {
+		    return new CatchCommand(Position.parse(commandWords[1], commandWords[2]));
+		} catch (NumberFormatException nfe) {
+		    throw new CommandParseException(nfe);
+		}
 	}
 
 	@Override
 	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 		try {
 			
-			int col = Integer.parseInt(commandWords[1]);
-			int row = Integer.parseInt(commandWords[2]);
-
-			String result = game.catchSun(col, row);
-			if (!result.equalsIgnoreCase("ok")) {
-				view.showError(result);
-			}
+			game.catchSun(pos);
+			
 		}catch(NotCatchablePositionException ncipe) {
 			throw new CommandExecuteException(ncipe);
 		}
 	}
-	@Override
-	public boolean isCycleCommand() {
-	    return false;
-	}
+	
 	
 }

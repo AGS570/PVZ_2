@@ -33,13 +33,6 @@ public class Position {
 		return "("+row + "," + col+")";
 	}
 
-	public int getRow() {
-        return row;
-    }
-
-    public int getCol() {
-        return col;
-    }
  
     public boolean isValid(int r, int c) {
     	if(this.row < r && this.row >= 0 && this.col < c && this.col >=0) return true;
@@ -98,6 +91,21 @@ public class Position {
 		return lp;
 	}
 	/// -----------------------------------------------------
-	
+	// Convierte dos textos en una Position
+	public static Position parse(String row, String col) {
+	    return new Position(Integer.parseInt(row), Integer.parseInt(col));
+	}
+
+	// Igual que parse, pero además comprueba que esté dentro del tablero
+	public static Position create(String row, String col) throws InvalidPositionException {
+	    Position p = parse(row, col);
+	    p.validate();
+	    return p;
+	}
+
+	// Mete la fila y la columna en un mensaje
+	public String posToString(String template) {
+	    return template.formatted(row, col);
+	} 
 	
 }

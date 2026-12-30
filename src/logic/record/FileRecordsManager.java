@@ -22,15 +22,15 @@ import view.Messages;
 public class FileRecordsManager implements RecordsManager  {
 
 	private String file ;
-	ArrayList<String> list;
+	ArrayList<Record> list;
 	public FileRecordsManager(String file) {
 		this.file = file;
-		list = new ArrayList<String>();
+		list = new ArrayList<Record>();
 	}
 	
 	public FileRecordsManager() {
-		this.file = "PVZ_2/src/record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
-		list = new ArrayList<String>();
+		this.file = "src/record.txt"; //Provisional, luego cambiar la ruta a record.txt y crear el archivo pinchando desde el proyecto
+		list = new ArrayList<Record>();
 	}
 	
 	
@@ -47,38 +47,21 @@ public class FileRecordsManager implements RecordsManager  {
 		        throw new RecordException(Messages.RECORD_FILE_NOT_WRITABLE.formatted(this.file));
 		    }
 		///-------------------------------------
-		try (BufferedWriter wr = new BufferedWriter((new FileWriter(file)));){	
-			String newLine;
-			boolean found = false;
-			for(int i =0; i < list.size();i++) {
-				int index = list.get(i).indexOf(":");
-				 String difficulty = list.get(i).substring(0, index);
-				 int record = Integer.parseInt(list.get(i).substring(index+1));
-				 
-				 newLine = list.get(i);
-				 
-				 if(level.equals(Level.valueOfIgnoreCase(difficulty))) {
-					 found = true;
-					 if(score > record) {
-						 newLine = difficulty + ":" + score;
-						 list.set(i, newLine);
-					 }else {
-						 newLine = list.get(i);
-					 }
-				 }else {
-					 newLine = list.get(i);
-				 }
-				wr.write(newLine);
-				wr.newLine();
+			Record r = findRecord(level);
+			if (r != null) {
+			    r.update(score);
+			} else if (score != 0) {
+			    list.add(new Record(level, score));
 			}
-			if(!found && score != 0) {
-				String line = level.toString() + ":" + score;
-				wr.write(line);
-				wr.newLine();
+
+			try (BufferedWriter wr = new BufferedWriter(new FileWriter(file))) {
+			    for (Record record : list) {
+			        wr.write(record.toString());
+			        wr.newLine();
+			    }
+			} catch (IOException ex) {
+			    throw new RecordException(ex);
 			}
-		} catch (IOException|NumberFormatException ex) {
-			throw new RecordException(ex);
-		}
 	}
 	
 	
@@ -86,14 +69,8 @@ public class FileRecordsManager implements RecordsManager  {
 
 
 	@Override
-	public String showRecord(Level level) throws RecordException{
-		try {
-			int lvl = this.getRecord(level);
-			String result = Messages.RECORD.formatted(level.toString(), lvl);
-			return result;
-		}catch(RecordException re) {
-			throw re;
-		}
+	public String showRecord(Level level) throws RecordException {
+	    return Messages.RECORD.formatted(level.toString(), getRecord(level));
 	}
 
 	@Override
@@ -106,69 +83,50 @@ public class FileRecordsManager implements RecordsManager  {
 		        throw new RecordException(Messages.RECORD_FILE_NOT_READABLE.formatted(this.file));
 		    }
 		
-		try (Scanner s = new Scanner(new BufferedReader(new FileReader(this.file)))) {	
-			
-			int lineNum =1;
-			while (s.hasNextLine()) {
-				 String line = s.nextLine();
-				 int index = line.indexOf(":");
-				 
-				 if (index == -1  ||index != line.lastIndexOf(":")) {
-	                    throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,line));
-	             }
-				 
-				 String difficulty = line.substring(0, index);
-				 int record =-1;
-				 
-				 try {
-					 
-						record = Integer.parseInt(line.substring(index+1));
-				 }catch(NumberFormatException ex) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file,line)+" " + ex.getMessage(),ex);
-				 }
-				 if(record < 0) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,line));
-				 }
-				 
-				 Level nl = Level.valueOfIgnoreCase(difficulty);
-				 if(nl == null) {
-					 throw new RecordException(Messages.RECORD_FILE_CORRUPTED .formatted(file,line));
-				 }
-				 
-				 
-				 list.add(line);
-				 lineNum++;
+			try (Scanner s = new Scanner(new BufferedReader(new FileReader(this.file)))) {
+			    while (s.hasNextLine()) {
+			        list.add(parseRecord(s.nextLine()));
+			    }
+			} catch (IOException ex) {
+			    throw new RecordException(Messages.RECORD_FILE_CORRUPTED + " " + ex.getMessage(), ex);
 			}
-			
-			
-		}catch(IOException|NumberFormatException ex) {
-			throw new RecordException(Messages.RECORD_FILE_CORRUPTED+" " + ex.getMessage(),ex);
-		}
 	}
 	
 	
 	
-	public int getRecord(Level level) throws RecordException{
-		for(String line: list) {
-			int index = line.indexOf(":");
-			String difficulty = line.substring(0, index);
-			 int record = Integer.parseInt(line.substring(index+1));
-			 
-			 if(record < 0) {
-				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(this.file, line));
-			 }
-			 
-			 Level nl = Level.valueOfIgnoreCase(difficulty);
-			 if(nl == null) {
-				 throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(this.file, line));
-			 }
-			 
-			 if(level.equals(nl)) {
-				 return record;
-			 }
-		}
-		return 0;
-		
+	// Convierte una línea "NIVEL:puntos" en un Record
+	private Record parseRecord(String line) throws RecordException {
+	    String[] parts = line.split(":", -1);
+	    if (parts.length != 2) {
+	        throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file, line));
+	    }
+
+	    int score;
+	    try {
+	        score = Integer.parseInt(parts[1]);
+	    } catch (NumberFormatException ex) {
+	        throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file, line) + " " + ex.getMessage(), ex);
+	    }
+
+	    Level level = Level.valueOfIgnoreCase(parts[0]);
+	    if (score < 0 || level == null) {
+	        throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(file, line));
+	    }
+	    return new Record(level, score);
+	}
+
+	// Devuelve el Record del nivel, o null si no hay
+	private Record findRecord(Level level) {
+	    for (Record r : list) {
+	        if (r.isLevel(level)) return r;
+	    }
+	    return null;
+	}
+
+	// Puntuación récord del nivel (0 si no hay)
+	public int getRecord(Level level) {
+	    Record r = findRecord(level);
+	    return r == null ? 0 : r.getRecord();
 	}
 	
 }

@@ -115,19 +115,18 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  ///----------------------------------
 	  //Preguntatr
 	  @Override
-	  public String addPlant(String PlantName, Position Pos) throws AOException{
+	  public void addPlant(String PlantName, Position Pos) throws AOException{
 
 		  try { 
 			  
 			  Plant p= this.plantFactory.parse(PlantName,Pos,this);
 		  
-			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
+			  if(!Pos.inBoard() || !isEmpty(Pos)) {
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
 		  
 			  if(canAfford(p.getCost())) {
 				  this.ObjectContainer.addObject(p);
-					 return "Ok";
 			  }else throw new NotEnoughSunCoinsException(Messages.NOT_ENOUGH_COINS);
 		  
 		  }catch(OPException ope) {
@@ -142,15 +141,15 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  }
 	  
 	  @Override
-	  public String addPlantCheat(String PlantName, Position Pos) throws AOException{
+	  public void addPlantCheat(String PlantName, Position Pos) throws AOException{
 		  try { 
 			  Plant p = this.plantFactory.parse(PlantName, Pos,this);
 			  
-			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
+			  if(!Pos.inBoard() || !isEmpty(Pos)) {
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
 			  this.ObjectContainer.addObject(p);
-			  return "Ok";
+			 
 			  
 	  
 		  }catch(OPException ope) {
@@ -166,19 +165,19 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  }
 	  
 	  @Override
-	  public String addZombie(String zombieName, Position Pos)  throws AOException{
+	  public void addZombie(String zombieName, Position Pos)  throws AOException{
 		 
 		  
 		  
 		  try { 
 			  Zombie p = this.zombieFactory.parse(zombieName, Pos,this);
 			  
-			  if(!p.getPosition().inBoard() || !isEmpty(p.getPosition())) {
-				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + p.getPosition().toString());
+			  if(!Pos.inBoard() || !isEmpty(Pos)) {
+				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
 			  
 			  this.ObjectContainer.addObject(p);
-			  return "Ok";
+			  
 	  
 		  }catch(OPException ope) {
 			  throw new AOException(ope);
@@ -309,27 +308,20 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 
 	 @Override
-	 public String catchSun(int r, int c) throws NotCatchablePositionException{
-		 try {
-			 
-		 
+	 public void catchSun(Position pos) throws NotCatchablePositionException {
 	     if (this.cycles == this.lastTime) {
-	         return "Ok"; 
+	         return;
 	     }
 
-	     Position nPos = new Position(r, c);
-	     boolean caught = this.ObjectContainer.catchSuns(nPos);
+	     boolean caught = this.ObjectContainer.catchSuns(pos);
 	     this.ObjectContainer.clean();
 
 	     if (!caught) {
-	         throw new NotCatchablePositionException(Messages.NO_CATCHABLE_IN_POSITION.formatted(r,c));
+	         throw new NotCatchablePositionException(pos.posToString(Messages.NO_CATCHABLE_IN_POSITION));
 	     }
 
-	     this.lastTime = this.cycles; 
-	     return "Ok";
-		 }catch(NotCatchablePositionException ncp) {
-			 throw ncp;
-		 }
+	     this.lastTime = this.cycles;
+	     
 	 }
 	 
 	 @Override
