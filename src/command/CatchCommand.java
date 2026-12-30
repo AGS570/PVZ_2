@@ -36,7 +36,7 @@ public class CatchCommand extends Command{
 		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
 		  }
 		try {
-		    return new CatchCommand(Position.parse(commandWords[1], commandWords[2]));
+		    return new CatchCommand(Position.parse(commandWords[2], commandWords[1]));
 		} catch (NumberFormatException nfe) {
 		    throw new CommandParseException(nfe);
 		}

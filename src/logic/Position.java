@@ -9,19 +9,13 @@ public class Position {
 
 	private int row;
 	private int col;
-	public Position(int row, int col) {
+	public Position(int col, int row) {
 		// TODO Auto-generated constructor stub
 		this.row = row;
 		this.col= col;
 	}
 	
-	/*public static Position create(int r, int c) throws InvalidPositionException{
-		Position p = new Position(r,c);
-		if(!p.isValid()) {
-			throw new InvalidPositionException(Messages.INVALID_POSITION);
-		}
-		return p;
-	}*/
+
 	
 	public void validate()throws InvalidPositionException {
 		if(!this.isValid()) {
@@ -30,7 +24,7 @@ public class Position {
 	}
 	
 	public String toString() {
-		return "("+row + "," + col+")";
+		return "("+col + "," + row+")";
 	}
 
  
