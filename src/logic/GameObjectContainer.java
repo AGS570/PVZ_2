@@ -73,7 +73,7 @@ public class GameObjectContainer {
 	  public void receiveDamage(Position nPos, int damage, DeathCause dc) {
 		// TODO Auto-generated method stub
 		for(GameObject o: this.gameObjects) {
-			if(o.isInPosition(nPos))o.receiveDamage(damage,dc);
+			if(o.isInPosition(nPos))o.receiveDamage(damage);
 		}
 	}
 	  

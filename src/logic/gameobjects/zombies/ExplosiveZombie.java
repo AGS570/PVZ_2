@@ -34,7 +34,15 @@ public class ExplosiveZombie extends Zombie{
         if (this.health <= 0 && this.isAlive) {
         	this.health=0;
             this.death();
-            this.game.pushAction(new ZombieExplosionAction(this.position,this.exDamage)); 
+            this.onExit();
         }
     }
+	
+	@Override
+	public void onExit() {
+		
+		this.game.pushAction(new ZombieExplosionAction(this.position,this.exDamage)); 
+		//suamr puntage
+		//restatr 1 a zombiesRemaining
+	}
 }

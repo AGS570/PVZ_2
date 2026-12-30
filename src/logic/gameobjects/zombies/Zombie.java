@@ -73,14 +73,15 @@ public abstract class Zombie extends GameObject{
 	
 	@Override
 	public void onEnter() {
-		
-		
+		//Restar 1 a zombiesRemaining
 	}
 	
 	@Override
 	public void onExit() {
-		
-		
+		/*
+		- sumar la puntuacion
+		*/
+				
 	}
 	
 	protected boolean move(Position np) {
