@@ -40,7 +40,7 @@ public class HelpCommand extends Command {
 	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 
 	    StringBuilder result = new StringBuilder();
-
+	    result.append(Messages.HELP_AVAILABLE_COMMANDS + "\n");
 	    for (Command command : CommandFactory.AVAILABLE_COMMANDS) {
 	        result.append(command.getDetails())
 	              .append(": ")

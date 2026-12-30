@@ -171,6 +171,9 @@ public class GamePrinter implements GameView {
 	@Override
 	public String[] getPrompt() {
 		System.out.print(PROMPT);
+		if (!scanner.hasNextLine()) {
+		    return new String[] { "exit" };
+		}
 		String line = scanner.nextLine();
 		String[] words = line.toLowerCase().trim().split("\\s+");
 

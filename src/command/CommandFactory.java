@@ -12,14 +12,14 @@ public class CommandFactory {
 		      new AddPlantCommand(),
 		      new AddZombieCommand(),
 		      new AddPlantCheatCommand(),
+		      new CatchCommand(),
 		      new ListPlantsCommand(),
 		      new ListZombiesCommand(),
 		      new ResetCommand(),
+		      new ShowRecordCommand(),
 		      new HelpCommand(),
 		      new ExitCommand(),
-		      new UpdateCommand(),
-		      new CatchCommand(),
-		      new ShowRecordCommand()
+		      new UpdateCommand()
 		 );
 	
 	public static Command parse(String[] commandWords) throws CommandParseException {

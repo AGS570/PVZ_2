@@ -139,18 +139,18 @@ public class Messages {
 	// Commands available help and shortcuts
 	public static final String COMMAND_ADD_PLANT_NAME = "add";
 	public static final String COMMAND_ADD_PLANT_SHORTCUT = "a";
-	public static final String COMMAND_ADD_PLANT_DETAILS = "[a]dd <plant> <row> <col>";
-	public static final String COMMAND_ADD_PLANT_HELP = "add a plant in position (row, col)";
+	public static final String COMMAND_ADD_PLANT_DETAILS = "[a]dd <plant> <col> <row>";
+	public static final String COMMAND_ADD_PLANT_HELP = "add a plant in position (col, row)";
 	
 	public static final String COMMAND_ADD_PLANT_CHEAT_NAME = "addCheat";
-	public static final String COMMAND_ADD_PLANT_CHEAT_SHORTCUT = "ac";
-	public static final String COMMAND_ADD_PLANT_CHEAT_DETAILS = "[a]dd [c]heat <plant> <row> <col>";
-	public static final String COMMAND_ADD_PLANT_CHEAT_HELP = "add a plant in position (row, col)";
+	public static final String COMMAND_ADD_PLANT_CHEAT_SHORTCUT = "cp";
+	public static final String COMMAND_ADD_PLANT_CHEAT_DETAILS = "[C]heat[P]lant <plant> <col> <row>";
+	public static final String COMMAND_ADD_PLANT_CHEAT_HELP = "add a plant in position (col, row)";
 
 	public static final String COMMAND_ADD_ZOMBIE_NAME = "addZombie";
 	public static final String COMMAND_ADD_ZOMBIE_SHORTCUT = "az";
-	public static final String COMMAND_ADD_ZOMBIE_DETAILS = "[a]dd[Z]ombie <zombie> <row> <col>";
-	public static final String COMMAND_ADD_ZOMBIE_HELP = "add a zombie in position (row, col)";
+	public static final String COMMAND_ADD_ZOMBIE_DETAILS = "[a]dd[Z]ombie <zombie> <col> <row>";
+	public static final String COMMAND_ADD_ZOMBIE_HELP = "add a zombie in position (col, row)";
 
 	public static final String COMMAND_LIST_PLANTS_NAME = "list";
 	public static final String COMMAND_LIST_PLANTS_SHORTCUT = "l";
@@ -186,13 +186,13 @@ public class Messages {
 
 	public static final String COMMAND_CHEAT_PLANT_NAME = "addCheat";
 	public static final String COMMAND_CHEAT_PLANT_SHORTCUT = "ac";
-	public static final String COMMAND_CHEAT_PLANT_DETAILS = "[A]dd[C]heat <plant> <row> <col>";
-	public static final String COMMAND_CHEAT_PLANT_HELP = "add a plant in position (row, col) without consuming suncoins";
+	public static final String COMMAND_CHEAT_PLANT_DETAILS = "[A]dd[C]heat <plant> <col> <row>";
+	public static final String COMMAND_CHEAT_PLANT_HELP = "add a plant in position (col, row) without consuming suncoins";
 
 	public static final String COMMAND_CATCH_NAME = "catch";
 	public static final String COMMAND_CATCH_SHORTCUT = "c";
-	public static final String COMMAND_CATCH_DETAILS = "[C]atch <row> <col>";
-	public static final String COMMAND_CATCH_HELP = "catch a sun, if possible, in position (row, col)";
+	public static final String COMMAND_CATCH_DETAILS = "[C]atch <col> <row>";
+	public static final String COMMAND_CATCH_HELP = "catch a sun, if possible, in position (col, row)";
 
 	public static final String NO_CATCHABLE_IN_POSITION = "No sun in (%d, %d)";
 
@@ -214,22 +214,22 @@ public class Messages {
 	public static final String ALREADY_CAUGHT_SUN = "A sun has been caught in this cycle";
 
 	/**
-	 * Formats a debug message.
-	 * 
-	 * @param message debug message
-	 * 
-	 * @return the formated debug message;
+- Formats a debug message.
+- 
+- @param message debug message
+- 
+- @return the formated debug message;
 	 */
 	public static final String debug(String message) {
 		return Messages.DEBUG.formatted(message);
 	}
 
 	/**
-	 * Formats an error message.
-	 * 
-	 * @param message Error message
-	 * 
-	 * @return the formated error message;
+- Formats an error message.
+- 
+- @param message Error message
+- 
+- @return the formated error message;
 	 */
 	public static final String error(String message) {
 		return Messages.ERROR.formatted(message);
