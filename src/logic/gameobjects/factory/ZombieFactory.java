@@ -70,7 +70,7 @@ public class ZombieFactory {
 	    }
 	}
 
-	public String list() {
+	public static String list() {
 		// TODO Auto-generated method stub
 			  
 		StringBuilder result = new StringBuilder();

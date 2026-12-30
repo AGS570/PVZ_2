@@ -340,21 +340,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 
 	///---------------------------------------------------
-	 //LISTAR
-	 
-	 @Override
-	 public String listPlants() {
-		 String s = this.plantFactory.list();
-		 return s;
-	 }
-
-	 @Override
-	 public String listZombies() {
-		return this.zombieFactory.list();
-	 }
-
-
-	 ///---------------------------------------
+	///---------------------------------------
 	 
 	 
 	 

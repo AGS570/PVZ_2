@@ -74,7 +74,7 @@ public class PlantFactory {
 		  
 	  }
 
-	  public String list() {
+	  public static String list() {
 		  
 		   StringBuilder result = new StringBuilder();
 

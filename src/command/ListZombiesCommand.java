@@ -3,6 +3,7 @@ package command;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
+import logic.gameobjects.factory.ZombieFactory;
 
 public class ListZombiesCommand extends Command{
 	public ListZombiesCommand() {
@@ -21,7 +22,7 @@ public class ListZombiesCommand extends Command{
 	@Override
 	public void execute(GameModel game, GameView view) {
 		// TODO Auto-generated method stub
-		view.showMessage(game.listZombies());
+		view.showMessage(ZombieFactory.list());
 	}
 	
 

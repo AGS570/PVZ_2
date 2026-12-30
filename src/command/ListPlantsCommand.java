@@ -3,6 +3,7 @@ package command;
 import logic.GameModel;
 import view.GameView;
 import view.Messages;
+import logic.gameobjects.factory.PlantFactory;
 
 public class ListPlantsCommand extends Command{
 	public ListPlantsCommand() {
@@ -22,7 +23,7 @@ public class ListPlantsCommand extends Command{
 	@Override
 	public void execute(GameModel game, GameView view) {
 		// TODO Auto-generated method stub
-		view.showMessage(game.listPlants());
+		view.showMessage(PlantFactory.list());
 	}
 	
 
