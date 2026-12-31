@@ -31,25 +31,24 @@ public class CatchCommand extends Command{
 	}
 
 	@Override
-	public Command create(String[] commandWords) throws CommandParseException{
+	public Command create(String[] commandWords) throws CommandParseException {
 		if (commandWords.length == 0 || commandWords.length < 3) {
 		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
-		  }
+		}
 		try {
 		    return new CatchCommand(Position.parse(commandWords[2], commandWords[1]));
 		} catch (NumberFormatException nfe) {
-		    throw new CommandParseException(nfe);
+		    throw new CommandParseException(nfe.getMessage(), nfe);
 		}
 	}
 
 	@Override
-	public void execute(GameModel game, GameView view) throws CommandExecuteException{
+	public void execute(GameModel game, GameView view) throws CommandExecuteException {
 		try {
-			
 			game.catchSun(pos);
-
-		}catch(NotCatchablePositionException ncipe) {
-			throw new CommandExecuteException(ncipe);
+			view.showGame();
+		} catch (NotCatchablePositionException ncipe) {
+			throw new CommandExecuteException(ncipe.getMessage(), ncipe);
 		}
 	}
 	

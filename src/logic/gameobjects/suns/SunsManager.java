@@ -31,7 +31,7 @@ public class SunsManager {
 		this.totalZombies = this.remainingZombies;
 		this.deadZombies = 0;
 		this.sunFrequency = 5;
-		this.timer = this.sunFrequency-1;
+		this.timer = this.sunFrequency;	
 		
 	}
 	

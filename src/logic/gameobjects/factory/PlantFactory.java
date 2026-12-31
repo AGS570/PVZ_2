@@ -69,7 +69,7 @@ public class PlantFactory {
 			  return spawnPlant(plantName, game, pos);
 		  
 		  }catch(NumberFormatException|InvalidObjectException ex) {
-			  throw new OPException(ex);
+			  throw new OPException(ex.getMessage(), ex);
 		  }
 		  
 	  }

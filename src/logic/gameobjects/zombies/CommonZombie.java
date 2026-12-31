@@ -19,9 +19,10 @@ public class CommonZombie extends Zombie{
 	
 	public CommonZombie() {
 	
-		this.fr = 2;
+		this.speed = 2;
 		this.damage =1;
 		this.health = 5;
+		this.cyclesToMove = this.speed - 1;
 		this.name = Messages.ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
 		this.icon = Messages.ZOMBIE_ICON;

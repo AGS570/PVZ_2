@@ -35,21 +35,20 @@ public class AddPlantCommand extends Command{
 	}
 
 	@Override
-	public Command create(String[] commandWords) throws CommandParseException{
-
-		if( commandWords == null || commandWords.length == 0 )throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
-		if ( commandWords.length < 4) {
+	public Command create(String[] commandWords) throws CommandParseException {
+		if (commandWords == null || commandWords.length == 0) {
+			throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
+		}
+		if (commandWords.length < 4) {
 		    throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
-		  }
+		}
 
 		try {
-			  
 			Position p = Position.create(commandWords[3], commandWords[2]);
 			return new AddPlantCommand(commandWords[1], p);
-			
-		  }catch(NumberFormatException|InvalidPositionException nfe) {
-			  throw new CommandParseException(nfe);
-		  }
+		} catch (NumberFormatException | InvalidPositionException nfe) {
+			throw new CommandParseException(nfe.getMessage(), nfe);
+		}
 	}
 
 	@Override
@@ -59,7 +58,7 @@ public class AddPlantCommand extends Command{
 	        game.update();
 	        view.showGame();
 	    } catch (AOException aoe) {
-	        throw new CommandExecuteException(aoe);
+	        throw new CommandExecuteException(aoe.getMessage(), aoe);
 	    }
 	}
 }

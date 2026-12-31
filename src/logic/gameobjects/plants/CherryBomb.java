@@ -43,7 +43,7 @@ public class CherryBomb extends Plant{
 	        this.checkHealth();
 
 	        if (this.isAlive) {
-	        	if(timer == 1) this.icon = "C";
+	        	if (timer == 1) this.icon = " C[%02d]";
 	        	else if(this.timer == 0){
 	        		
 	        		this.explode();

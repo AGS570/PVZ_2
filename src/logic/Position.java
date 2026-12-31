@@ -61,8 +61,7 @@ public class Position {
 	}
 
 	public boolean ReachedHome() {
-		// TODO Auto-generated method stub
-		return this.col == 0;
+		return this.col < 0;
 	}
 
 	public boolean isValid() {
@@ -99,7 +98,7 @@ public class Position {
 
 	// Mete la fila y la columna en un mensaje
 	public String posToString(String template) {
-	    return template.formatted(row, col);
+	    return template.formatted(col, row);
 	} 
 	
 }

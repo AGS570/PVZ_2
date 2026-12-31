@@ -115,47 +115,43 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  ///----------------------------------
 	  //Preguntatr
 	  @Override
-	  public void addPlant(String PlantName, Position Pos) throws AOException{
+	  public void addPlant(String PlantName, Position Pos) throws AOException {
+		  try {
+			  Plant p = this.plantFactory.parse(PlantName, Pos, this);
 
-		  try { 
-			  
-			  Plant p= this.plantFactory.parse(PlantName,Pos,this);
-		  
-			  if(!Pos.inBoard() || !isEmpty(Pos)) {
+			  if (!Pos.inBoard() || !isEmpty(Pos)) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
-		  
-			  if(canAfford(p.getCost())) {
+
+			  if (canAfford(p.getCost())) {
 				  this.ObjectContainer.addObject(p);
-			  }else throw new NotEnoughSunCoinsException(Messages.NOT_ENOUGH_COINS);
-		  
-		  }catch(OPException ope) {
-			  throw new AOException(ope);
-		  }catch(NotEnoughSunCoinsException nese) {
-			  throw new AOException(nese);
-		  }catch(InvalidPositionException ipe) {
-			  throw new AOException(ipe);
+			  } else {
+				  throw new NotEnoughSunCoinsException(Messages.NOT_ENOUGH_COINS);
+			  }
+
+		  } catch (OPException ope) {
+			  throw new AOException(ope.getMessage(), ope);
+		  } catch (NotEnoughSunCoinsException nese) {
+			  throw new AOException(nese.getMessage(), nese);
+		  } catch (InvalidPositionException ipe) {
+			  throw new AOException(ipe.getMessage(), ipe);
 		  }
-			  
-		   //return Messages.INVALID_GAME_OBJECT;
 	  }
-	  
+
 	  @Override
-	  public void addPlantCheat(String PlantName, Position Pos) throws AOException{
-		  try { 
-			  Plant p = this.plantFactory.parse(PlantName, Pos,this);
-			  
-			  if(!Pos.inBoard() || !isEmpty(Pos)) {
+	  public void addPlantCheat(String PlantName, Position Pos) throws AOException {
+		  try {
+			  Plant p = this.plantFactory.parse(PlantName, Pos, this);
+
+			  if (!Pos.inBoard() || !isEmpty(Pos)) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
 			  this.ObjectContainer.addObject(p);
-			 
-			  
-	  
-		  }catch(OPException ope) {
-			  throw new AOException(ope);
-		  }catch(InvalidPositionException ipe) {
-			  throw new AOException(ipe);
+
+		  } catch (OPException ope) {
+			  throw new AOException(ope.getMessage(), ope);
+		  } catch (InvalidPositionException ipe) {
+			  throw new AOException(ipe.getMessage(), ipe);
 		  }
 	  }
 	  //------------------------------------------
@@ -165,24 +161,20 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	  }
 	  
 	  @Override
-	  public void addZombie(String zombieName, Position Pos)  throws AOException{
-		 
-		  
-		  
-		  try { 
-			  Zombie p = this.zombieFactory.parse(zombieName, Pos,this);
-			  
-			  if(!Pos.inBoard() || !isEmpty(Pos)) {
+	  public void addZombie(String zombieName, Position Pos) throws AOException {
+		  try {
+			  Zombie p = this.zombieFactory.parse(zombieName, Pos, this);
+
+			  if (!Pos.inBoard() || !isEmpty(Pos)) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
-			  
+			  this.update();
 			  this.ObjectContainer.addObject(p);
-			  
-	  
-		  }catch(OPException ope) {
-			  throw new AOException(ope);
-		  }catch(InvalidPositionException ipe) {
-			  throw new AOException(ipe);
+
+		  } catch (OPException ope) {
+			  throw new AOException(ope.getMessage(), ope);
+		  } catch (InvalidPositionException ipe) {
+			  throw new AOException(ipe.getMessage(), ipe);
 		  }
 	  }
 	  
@@ -204,7 +196,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		return position.inBoard();
 	  }		
 	  
-	 public void update() {
+	  public void update() {
 
 		  // 1. Execute pending actions
 		  executePendingActions();
@@ -218,7 +210,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 		  // 4. & 5. Remove dead and execute pending actions
 		  boolean deadRemoved = true;
-		  deadRemoved = this.ObjectContainer.clean();
 		  while (deadRemoved || arePendingActionsLeft()) {
 		    // 4. Remove dead
 		    deadRemoved = this.ObjectContainer.clean();
@@ -310,7 +301,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	 @Override
 	 public void catchSun(Position pos) throws NotCatchablePositionException {
 	     if (this.cycles == this.lastTime) {
-	         return;
+	         throw new NotCatchablePositionException(Messages.ALREADY_CAUGHT_SUN);
 	     }
 
 	     boolean caught = this.ObjectContainer.catchSuns(pos);
@@ -321,7 +312,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	     }
 
 	     this.lastTime = this.cycles;
-	     
 	 }
 	 
 	 @Override

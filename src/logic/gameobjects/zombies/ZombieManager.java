@@ -72,29 +72,26 @@ public class ZombieManager {
 	}
 
 	public boolean addZombie(int row) {
+	    int zombieType = rand.nextInt(4);
 	    boolean canAdd = getRemainingZombies() > 0 && shouldAddZombie()
-	            && isPositionEmpty(game.NUM_COLS, row);
+	            && isPositionEmpty(GameWorld.NUM_COLS, row);
 
 	    if (canAdd) {
 	        this.remainingZombies--;
-	        Position p = new Position(row, game.NUM_COLS);
-	        this.game.addZombie(this.spawnRandomTypeZombie(p));
+	        Position p = new Position(row, GameWorld.NUM_COLS);
+	        this.game.addZombie(this.spawnRandomTypeZombie(zombieType, p));
 	    }
 	    return canAdd;
 	}
-	
 
-
-	private GameObject spawnRandomTypeZombie(Position p) {
-	    int r = rand.nextInt(4);
-
+	private GameObject spawnRandomTypeZombie(int r, Position p) {
 	    switch (r) {
 	        case 0: return new CommonZombie(this.game, p);
 	        case 1: return new BucketHeadZombie(this.game, p);
 	        case 2: return new SportyZombie(this.game, p);
 	        default: return new ExplosiveZombie(this.game, p);
 	    }
-	}
+	}	
 
 	private boolean isPositionEmpty(int numCols, int row) {
 

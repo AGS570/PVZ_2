@@ -1,6 +1,7 @@
 package logic.gameobjects.plants;
 
 import logic.GameWorld;
+import action.GameAction;
 import logic.Position;
 import utils.Utilidades;
 import view.Messages;
@@ -43,13 +44,17 @@ public class SunFlower extends Plant{
 		if (this.coolDown <= 0 && this.isAlive) {
 			
 			this.getSun();
-			this.coolDown = 3;
+			this.coolDown = 2;
 		}else this.coolDown--;
 	}
 
 	private void getSun() {
-		
-		this.game.addSun();
+		this.game.pushAction(new GameAction() {
+			@Override
+			public void execute(GameWorld game) {
+				game.addSun();
+			}
+		});
 	}
 
 	@Override

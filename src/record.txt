@@ -1,2 +1,0 @@
-INSANE:10
-HARD:10

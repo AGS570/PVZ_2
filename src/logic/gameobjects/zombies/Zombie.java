@@ -10,16 +10,17 @@ import view.Messages;
 
 public abstract class Zombie extends GameObject{
 
-	protected int fr;
+	protected int speed;
+	protected int cyclesToMove;
 	
 	
 	public Zombie(GameWorld game, Position p) {
 		super(game, p);
 		
-		this.fr = 2;
+		this.speed = 2;
 		this.damage =1;
 		this.health = 5;
-		
+		this.cyclesToMove = this.speed - 1;
 		this.name = Messages.ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
 		this.icon = Messages.ZOMBIE_ICON;
@@ -29,9 +30,10 @@ public abstract class Zombie extends GameObject{
 	
 	public Zombie() {
 		
-		this.fr = 2;
+		this.speed = 2;
 		this.damage =1;
 		this.health = 5;
+		this.cyclesToMove = this.speed - 1;
 		this.name = Messages.ZOMBIE_NAME;
 		this.description = Messages.ZOMBIE_DESCRIPTION;
 		this.icon = Messages.ZOMBIE_ICON;
@@ -44,12 +46,12 @@ public abstract class Zombie extends GameObject{
 
 	@Override
 	public void update() {
-		
 		this.checkHealth();
-		this.win();
-		if(this.isAlive ) {
+		if (this.isAlive) {
 			Position np = this.position.newPosition();
-			if(!move(np)) {
+			move(np);
+			this.win();
+			if (!this.position.ReachedHome()) {
 				this.game.doAttack(this);
 			}
 		}
@@ -85,16 +87,17 @@ public abstract class Zombie extends GameObject{
 	}
 	
 	protected boolean move(Position np) {
-		if(game.isInsideBoard(np) && game.isEmpty(np)) {
-			if(this.fr == 0) {
+		if (this.cyclesToMove == 0) {
+			if (game.isEmpty(np)) {
 				this.position = np;
-				this.fr = 2;
-				return true;				
-			}else {
-				fr--;		
+				this.cyclesToMove = this.speed - 1;
+				return true;
 			}
 			return false;
-		}else return false;
+		} else {
+			this.cyclesToMove--;
+			return false;
+		}
 	}
 
 
@@ -132,7 +135,12 @@ public abstract class Zombie extends GameObject{
 
 	@Override
 	public String getDescription() {
-		return this.description.formatted(this.name,this.fr,damage,health);
+	    return this.description.formatted(this.name, this.speed, damage, health);
+	}
+	
+	@Override
+	public boolean blocksMovement() {
+	    return this.position != null && this.position.inBoard();
 	}
 
 	@Override

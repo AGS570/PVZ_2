@@ -41,43 +41,32 @@ public class Controller {
 	public void run() {
 		try {
 			game.loadRecords();
-			
-		
-		view.showGame();
-		while (!game.hasGameFinished() && !game.playerQuits()) {
-			   // 2. Ask for user action
+
+			view.showGame();
+			while (!game.hasGameFinished() && !game.playerQuits()) {
+				// 2. Ask for user action
+				try {
+					String[] words = view.getPrompt();
+					Command command = CommandFactory.parse(words);
+					if (command != null) {
+						// 3-4. Game Action & Update. Draw if required
+						command.execute(game, view);
+					} else {
+						view.showError(Messages.UNKNOWN_COMMAND);
+					}
+				} catch (GameException ge) {
+					view.showError(ge.getMessage());
+				}
+			}
+
+			view.showEndMessage();
+
 			try {
-				
-			    String[] words = view.getPrompt();
-			    Command command = CommandFactory.parse(words);
-			    if (command != null) {
-			        // 3-4. Game Action & Update. Draw if required
-			        command.execute(game, view);
-			    } else {
-			        view.showError(Messages.UNKNOWN_COMMAND);
-			    }
-			    if(!game.playerQuits()) {
-			    	//this.game.update();
-				    //this.view.showGame();
-			    }
-			}catch(GameException ge) {
+				game.saveRecord();
+			} catch (GameException ge) {
 				view.showError(ge.getMessage());
 			}
-		}
-		if (!game.hasGameFinished()) {
-		    view.showMessage(Messages.PLAYER_QUITS);
-		} else if (game.playerWins()) {
-		    view.showMessage(Messages.PLAYER_WINS);
-		} else {
-		    view.showMessage(Messages.ZOMBIES_WIN);
-		}
-		
-		try {
-		    game.saveRecord();
-		} catch (GameException ge) {
-		    view.showError(ge.getMessage());
-		}
-		}catch(RecordException re) {
+		} catch (RecordException re) {
 			view.showError(re.getMessage());
 		}
 	}

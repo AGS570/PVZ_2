@@ -28,7 +28,7 @@ public class ExplosiveZombie extends Zombie{
 		this.nameAndShortcut = Messages.ZOMBIE_NAME_AND_SHORTCUT;
 		this.symbol = Messages.EXPLOSIVE_ZOMBIE_SYMBOL;
 	}
-
+	/*
 	@Override
 	 public void checkHealth() {
         if (this.health <= 0 && this.isAlive) {
@@ -37,7 +37,7 @@ public class ExplosiveZombie extends Zombie{
             this.onExit();
         }
     }
-	
+	*/
 	@Override
 	public void onExit() {
 		

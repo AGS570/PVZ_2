@@ -66,7 +66,7 @@ public class ZombieFactory {
 	    try {
 	        return spawnZombie(zombieName, game, pos);
 	    } catch (InvalidObjectException ex) {
-	        throw new OPException(ex);
+	    	throw new OPException(ex.getMessage(), ex);
 	    }
 	}
 

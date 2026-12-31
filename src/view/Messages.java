@@ -92,7 +92,7 @@ public class Messages {
 	public static final String WALL_NUT_DESCRIPTION = "[W]all-[N]ut: cost='%d' suncoins, damage='%d', endurance='%d'";
 
 	public static final String CHERRY_BOMB_SYMBOL = "c";
-	public static final String CHERRY_BOMB_ICON = "c[%02d]";
+	public static final String CHERRY_BOMB_ICON = " c[%02d]";
 	public static final String CHERRY_BOMB_NAME = "Cherry-Bomb";
 	public static final String CHERRY_BOMB_NAME_SHORTCUT = "[C]herry-Bomb";
 	public static final String CHERRY_BOMB_DESCRIPTION = "[C]herry-Bomb: cost='%d' suncoins, damage='%d', endurance='%d'";;
@@ -109,7 +109,7 @@ public class Messages {
 	public static final String EXPLOSIVE_ZOMBIE_ICON= "Ez[%02d]";
 	public static final String EXPLOSIVE_ZOMBIE_NAME = "Explosive Zombie";
 
-	public static final String SUN_SYMBOL = "*[%02d]";
+	public static final String SUN_SYMBOL = " *[%02d]";
 	
 
 	public static final String SUN_DESCRIPTION = "Sun";

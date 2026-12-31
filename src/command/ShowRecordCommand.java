@@ -32,14 +32,11 @@ public class ShowRecordCommand extends Command{
 
 	@Override
 	public void execute(GameModel game, GameView view) throws CommandExecuteException {
-
 		try {
-			
 			view.showMessage(game.showRecord());
-			
-			}catch(RecordException aoe) {
-				throw new CommandExecuteException(aoe);
-			}
+		} catch (RecordException aoe) {
+			throw new CommandExecuteException(aoe.getMessage(), aoe);
+		}
 	}
 	
 	
