@@ -14,14 +14,14 @@ public class ExitCommand extends Command{
 	}
 	@Override
 	public boolean matchCommand(String s) {
-		// TODO Auto-generated method stub
+
 		return this.name.equals(s) || this.shortcut.equals(s);
 	}
 
 	
 	@Override
 	public void execute(GameModel game, GameView view) throws CommandExecuteException{
-		// TODO Auto-generated method stub
+
 		game.quit();
 	}
 

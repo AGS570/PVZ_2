@@ -42,7 +42,7 @@ public abstract class Plant extends GameObject{
 
 
 public boolean isInValidPosition() {
-	// TODO Auto-generated method stub
+
 	return this.position.inBoard();
 }
 
@@ -99,7 +99,7 @@ public boolean receiveZombieExplosionDamage(int damage) {
 
 
 public String getName() {
-	// TODO Auto-generated method stub
+
 	return this.name;
 }
 }

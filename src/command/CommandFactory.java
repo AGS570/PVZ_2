@@ -30,7 +30,7 @@ public class CommandFactory {
 				  try {
 					  return command.create(commandWords);
 				  }catch(CommandParseException cpe) {
-					  throw new CommandParseException("PARSE ERROR: "+ cpe.getMessage(),cpe);
+					  throw new CommandParseException(cpe.getMessage(),cpe);
 				  }
 			  }
 		throw new CommandParseException(Messages.UNKNOWN_COMMAND);

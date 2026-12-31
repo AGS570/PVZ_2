@@ -58,7 +58,7 @@ public class Controller {
 			    }
 			    if(!game.playerQuits()) {
 			    	//this.game.update();
-				    this.view.showGame();
+				    //this.view.showGame();
 			    }
 			}catch(GameException ge) {
 				view.showError(ge.getMessage());

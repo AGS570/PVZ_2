@@ -15,7 +15,7 @@ public class UpdateCommand extends Command{
 	
 	@Override
 	public boolean matchCommand(String s) {
-		// TODO Auto-generated method stub
+
 		return this.name.equals(s) || this.shortcut.equals(s) || s.equals("");
 	}
 
@@ -24,6 +24,7 @@ public class UpdateCommand extends Command{
 	@Override
 	public void execute(GameModel game, GameView view) {
 	    game.update();
+	    view.showGame();
 	}
 	
 }

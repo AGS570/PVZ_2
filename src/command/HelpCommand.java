@@ -36,7 +36,7 @@ public class HelpCommand extends Command {
 	
 	
 	
-	@Override
+	/*@Override
 	public void execute(GameModel game, GameView view) throws CommandExecuteException{
 
 	    StringBuilder result = new StringBuilder();
@@ -51,7 +51,30 @@ public class HelpCommand extends Command {
 	    view.showMessage(result.toString());
 	}
 	
+*/
+	@Override
+	public void execute(GameModel game, GameView view) throws CommandExecuteException {
+	    StringBuilder result = new StringBuilder();
 
-	
+	    result.append(Messages.HELP_AVAILABLE_COMMANDS)
+	    .append(Messages.LINE_SEPARATOR);
+
+	    boolean first = true;
+
+	    for (Command command : CommandFactory.AVAILABLE_COMMANDS) {
+	        if (!first) {
+	            result
+	                  .append(Messages.LINE_SEPARATOR);
+	        }
+
+	        result.append(command.getDetails())
+	              .append(": ")
+	              .append(command.getHelp());
+
+	        first = false;
+	    }
+
+	    view.showMessage(result.toString());
+	}
 	
 	}

@@ -39,7 +39,7 @@ public class Messages {
 
 	public static final String PROMPT = "Command > ";
 
-	public static final String DEBUG = "%n[DEBUG] Executing: %s%n";
+	public static final String DEBUG = "%n[DEBUG] Executing: %s%n"; //"%n[DEBUG] Executing: %s%n"
 
 	public static final String ERROR = "[ERROR] Error: %s%n";
 

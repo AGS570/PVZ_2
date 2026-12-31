@@ -14,7 +14,7 @@ public class CherryBomb extends Plant{
 	public CherryBomb(GameWorld game, Position p) {
 		super(game, p);
 		// TODO Auto-generated constructor stub
-		this.health = 3;
+		this.health = 2;
 		this.name = Messages.CHERRY_BOMB_NAME;
 		this.description = Messages.CHERRY_BOMB_DESCRIPTION;
 		this.icon = Messages.CHERRY_BOMB_ICON;
@@ -27,7 +27,7 @@ public class CherryBomb extends Plant{
 
 	 public CherryBomb() {
 	        super();
-	        this.health = 3	;
+	        this.health = 2	;
 	        this.name = Messages.CHERRY_BOMB_NAME;
 	        this.description = Messages.CHERRY_BOMB_DESCRIPTION;
 	        this.icon = Messages.CHERRY_BOMB_ICON;

@@ -31,16 +31,15 @@ public class AddPlantCommand extends Command{
 
 	@Override
 	public boolean matchCommand(String s) {
-		// TODO Auto-generated method stub
 		return this.name.equals(s) || this.shortcut.equals(s);
 	}
 
 	@Override
 	public Command create(String[] commandWords) throws CommandParseException{
-		// TODO Auto-generated method stub
+
 		if( commandWords == null || commandWords.length == 0 )throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		if ( commandWords.length < 4) {
-		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		    throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		  }
 
 		try {
@@ -58,6 +57,7 @@ public class AddPlantCommand extends Command{
 	    try {
 	    	game.addPlant(plantName, pos);
 	        game.update();
+	        view.showGame();
 	    } catch (AOException aoe) {
 	        throw new CommandExecuteException(aoe);
 	    }

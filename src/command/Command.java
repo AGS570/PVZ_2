@@ -25,11 +25,11 @@ public abstract class Command {
 	  public abstract boolean matchCommand(String s);
 
 	  public Command create(String[] commandWords) throws CommandParseException{
-			// TODO Auto-generated method stubwww
+
 		  	if( commandWords == null || commandWords.length == 0 )throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
-			if (commandWords.length != 1) {
+			/*if (commandWords.length != 1) {
 			    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
-			}
+			}*/
 			return this;
 			
 		}
@@ -37,12 +37,12 @@ public abstract class Command {
 	  public abstract void execute(GameModel game, GameView view) throws CommandExecuteException;
 
 	  public Object getDetails() {
-		// TODO Auto-generated method stub
+
 		return details;
 	  }
 
 	  public Object getHelp() {
-		// TODO Auto-generated method stub
+
 		return help;
 	  }
 	  

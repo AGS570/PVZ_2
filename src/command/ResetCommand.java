@@ -62,6 +62,8 @@ public class ResetCommand extends Command{
 			game.reset();
 		}
 		
+		view.showGame();
+		
 	}
 	
 }

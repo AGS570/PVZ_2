@@ -64,52 +64,41 @@ public class ZombieManager {
 	}
 	
 	public boolean addZombie() {
-		if(this.remainingZombies > 0) {
-			
-			int row = randomZombieRow();
-			
-			return addZombie(row);
-		}else return false;
+	    if (this.remainingZombies > 0) {
+	        int row = randomZombieRow();
+	        return addZombie(row);
+	    }
+	    return false;
 	}
 
 	public boolean addZombie(int row) {
-		boolean canAdd = getRemainingZombies() > 0 && shouldAddZombie()
-				&& isPositionEmpty(game.NUM_COLS, row);
+	    boolean canAdd = getRemainingZombies() > 0 && shouldAddZombie()
+	            && isPositionEmpty(game.NUM_COLS, row);
 
-		if(canAdd) {
-		
-			this.remainingZombies--;
-			Position p = new Position( row,game.NUM_COLS-1);
-			this.game.addZombie(this.spawnRandomTypeZombie(p));
-		}
-		return canAdd;
+	    if (canAdd) {
+	        this.remainingZombies--;
+	        Position p = new Position(row, game.NUM_COLS);
+	        this.game.addZombie(this.spawnRandomTypeZombie(p));
+	    }
+	    return canAdd;
 	}
-
-	
-	
-	
 	
 
 
 	private GameObject spawnRandomTypeZombie(Position p) {
-	
-		int r = rand.nextInt(100);
-		
-		if( 0 <= r && r<= 54) {
-			return(new CommonZombie(this.game,p));
-		}else if ( 55 <= r && r < 70){
-			return(new BucketHeadZombie(this.game,p));
-		}else if ( 70<= r && r < 85){
-			return(new SportyZombie(this.game,p));
-		}else {
-			return new ExplosiveZombie(this.game,p);
-		}
-		
+	    int r = rand.nextInt(4);
+
+	    switch (r) {
+	        case 0: return new CommonZombie(this.game, p);
+	        case 1: return new BucketHeadZombie(this.game, p);
+	        case 2: return new SportyZombie(this.game, p);
+	        default: return new ExplosiveZombie(this.game, p);
+	    }
 	}
 
 	private boolean isPositionEmpty(int numCols, int row) {
 
-		Position np = new Position(row, numCols-1);
+		Position np = new Position(row, numCols);
 		return game.isEmpty(np);
 	}
 

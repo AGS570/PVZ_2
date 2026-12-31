@@ -47,7 +47,7 @@ public class CatchCommand extends Command{
 		try {
 			
 			game.catchSun(pos);
-			
+
 		}catch(NotCatchablePositionException ncipe) {
 			throw new CommandExecuteException(ncipe);
 		}

@@ -17,10 +17,10 @@ import view.Messages;
 
 public class ZombieFactory {
 	private static final List<Zombie> AVAILABLE_ZOMBIES = Arrays.asList(
+			  new CommonZombie(),
 		      new BucketHeadZombie(),
-		      new ExplosiveZombie(),
 		      new SportyZombie(),
-		      new CommonZombie()
+		      new ExplosiveZombie()
 		  );
 
 

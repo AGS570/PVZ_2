@@ -41,7 +41,7 @@ public class AddZombieCommand extends Command{
 	public Command create(String[] commandWords) throws CommandParseException{
 		if( commandWords == null || commandWords.length == 0 )throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		if (commandWords.length != 4) {
-		    throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		    throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		  }
 		
 		try {
@@ -59,7 +59,8 @@ public class AddZombieCommand extends Command{
 	public void execute(GameModel game, GameView view) throws CommandExecuteException {
 	    try {
 	    	game.addZombie(zombieName, pos);
-	        game.update();
+	    	game.update();
+	        view.showGame();
 	    } catch (AOException aoe) {
 	        throw new CommandExecuteException(aoe);
 	    }
