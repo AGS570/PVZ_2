@@ -72,7 +72,7 @@ public class ZombieManager {
 	}
 
 	public boolean addZombie(int row) {
-	    int zombieType = rand.nextInt(4);
+		int zombieType = rand.nextInt(4);
 	    boolean canAdd = getRemainingZombies() > 0 && shouldAddZombie()
 	            && isPositionEmpty(GameWorld.NUM_COLS, row);
 

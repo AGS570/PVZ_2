@@ -69,9 +69,9 @@ public class SunsManager {
 		
 		Position np = null;
 		while(np == null ||!np.inBoard() ) {
-			
 			int row = randomSunRow();
 			int col = randomSunCol();
+			
 			np = new Position(row,col);
 		}
 		
