@@ -64,13 +64,9 @@ public class ZombieManager {
 	}
 	
 	public boolean addZombie() {
-	    if (this.remainingZombies > 0) {
-	        int row = randomZombieRow();
-	        return addZombie(row);
-	    }
-	    return false;
+	    return addZombie(randomZombieRow());
 	}
-
+	
 	public boolean addZombie(int row) {
 		int zombieType = rand.nextInt(4);
 	    boolean canAdd = getRemainingZombies() > 0 && shouldAddZombie()

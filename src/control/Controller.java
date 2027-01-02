@@ -59,13 +59,12 @@ public class Controller {
 				}
 			}
 
-			view.showEndMessage();
-
 			try {
-				game.saveRecord();
+			    game.saveRecord();
 			} catch (GameException ge) {
-				view.showError(ge.getMessage());
+			    view.showError(ge.getMessage());
 			}
+			view.showEndMessage();
 		} catch (RecordException re) {
 			view.showError(re.getMessage());
 		}

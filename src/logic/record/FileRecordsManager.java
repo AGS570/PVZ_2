@@ -38,6 +38,8 @@ public class FileRecordsManager implements RecordsManager  {
 	@Override
 	public void saveRecord(Level level, int score) throws RecordException{
 		
+		if (score <= getRecord(level)) return;
+		
 		 File file = new File(this.file);
 
 		    if (!file.exists() ) {

@@ -145,9 +145,9 @@ public abstract class Zombie extends GameObject{
 
 	@Override
 	public boolean receiveAttack(PeaShooter obj, int damage) {
-		 if (!this.isAlive || damage <= 0) {
-	            return false;
-	        }
+		if (!this.isAlive || damage <= 0 || !this.position.inBoard()) {
+		    return false;
+		}
 
 	        this.health -= damage;
 	        this.checkHealth();
@@ -165,6 +165,8 @@ public abstract class Zombie extends GameObject{
     	if(!this.isAlive)this.game.AddPoints(DeathCause.EXPLOSION);
     	return true;
     }
-	
+	public void delayFirstMove() {
+	    this.cyclesToMove++;
+	}
 
 }

@@ -60,10 +60,10 @@ public class Sun extends GameObject{
 
 	@Override
 	public void update() {
-
-		if(this.timer == 0) {
-			this.death();
-		}else timer--;
+	    timer--;
+	    if (this.timer <= 0) {
+	        this.death();
+	    }
 	}
 
 	@Override

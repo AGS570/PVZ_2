@@ -71,6 +71,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			this.lastTime = -1;
 			this.score =0;
 			this.recordsManager = new FileRecordsManager();
+			this.seed = seed;
 		}
 	  //...
 
@@ -168,8 +169,9 @@ public class Game implements GameStatus, GameWorld, GameModel {
 			  if (!Pos.inBoard() || !isEmpty(Pos)) {
 				  throw new InvalidPositionException(Messages.INVALID_POSITION + " " + Pos.toString());
 			  }
-			  this.update();
+			  p.delayFirstMove();
 			  this.ObjectContainer.addObject(p);
+			  this.update();
 
 		  } catch (OPException ope) {
 			  throw new AOException(ope.getMessage(), ope);
